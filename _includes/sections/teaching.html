@@ -1,0 +1,11 @@
+{% assign items = site.data.resume.teaching %}
+{% if items.size > 0 %}
+<section id="teaching">
+  <h2>Teaching</h2>
+  <div class="body">
+    {% for t in items %}
+    <p class="row"><span>{{ t.course | escape }}, {{ t.role | escape }}{% if t.institution != "" %}, {{ t.institution | escape }}{% endif %}</span><span class="when">{{ t.term | escape }}</span></p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

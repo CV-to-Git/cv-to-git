@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{% assign meta = site.data.resume.meta.cvtogit %}
+{% for section in meta.sectionOrder %}
+  {% unless meta.hiddenSections contains section %}
+    {% capture inc %}sections/{{ section }}.html{% endcapture %}
+    {% include {{ inc }} %}
+  {% endunless %}
+{% endfor %}

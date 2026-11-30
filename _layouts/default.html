@@ -1,0 +1,33 @@
+{% assign r = site.data.resume %}
+{% assign meta = r.meta.cvtogit %}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ r.basics.name | escape }}</title>
+  <meta name="description" content="{{ r.basics.summary | truncate: 160 | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1>{{ r.basics.name | escape }}</h1>
+    <p class="role">{{ r.basics.label | escape }}{% if r.basics.affiliation != "" %}, {{ r.basics.affiliation | escape }}{% endif %}</p>
+    {% if r.basics.summary != "" %}<p class="summary">{{ r.basics.summary | escape }}</p>{% endif %}
+    <ul class="links">
+      {% if r.basics.cvUrl != "" %}<li><a href="{{ r.basics.cvUrl | escape }}">CV (PDF)</a></li>{% endif %}
+      {% if meta.showEmail and r.basics.email != "" %}<li><a href="mailto:{{ r.basics.email | escape }}">Email</a></li>{% endif %}
+      {% for p in r.basics.profiles %}<li><a href="{{ p.url | escape }}">{{ p.network | escape }}</a></li>{% endfor %}
+    </ul>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <p>{% if meta.showBadge %}Built with <a href="https://cvtogit.com">cvtogit</a>{% endif %}</p>
+  </footer>
+</body>
+</html>

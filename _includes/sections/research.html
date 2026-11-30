@@ -1,0 +1,30 @@
+{% assign rs = site.data.resume.research %}
+{% if rs.featured.title or rs.papers.size > 0 %}
+<section id="research">
+  <h2>Research</h2>
+  <div class="body">
+    {% if rs.interests.size > 0 %}<p class="interests">Fields: {{ rs.interests | join: ", " | escape }}</p>{% endif %}
+
+    {% if rs.featured.title %}
+    <article class="paper featured">
+      <p class="status">{{ rs.featured.label | default: "Featured paper" | escape }}</p>
+      <h3>{{ rs.featured.title | escape }}</h3>
+      {% if rs.featured.coauthors.size > 0 %}<p class="meta">with {{ rs.featured.coauthors | join: ", " | escape }}</p>{% endif %}
+      {% if rs.featured.abstract != "" %}<p class="abstract">{{ rs.featured.abstract | escape }}</p>{% endif %}
+      {% if rs.featured.links.size > 0 %}<ul class="links">{% for l in rs.featured.links %}<li><a href="{{ l.url | escape }}">{{ l.label | escape }}</a></li>{% endfor %}</ul>{% endif %}
+    </article>
+    {% endif %}
+
+    {% for p in rs.papers %}
+    <article class="paper">
+      <h3>{{ p.title | escape }}</h3>
+      <p class="meta">
+        {{ p.status | escape }}{% if p.venue != "" %}, {{ p.venue | escape }}{% endif %}{% if p.year != "" %} ({{ p.year | escape }}){% endif %}{% if p.coauthors.size > 0 %}. With {{ p.coauthors | join: ", " | escape }}{% endif %}
+      </p>
+      {% if p.abstract != "" %}<details><summary>Abstract</summary><p>{{ p.abstract | escape }}</p></details>{% endif %}
+      {% if p.links.size > 0 %}<ul class="links">{% for l in p.links %}<li><a href="{{ l.url | escape }}">{{ l.label | escape }}</a></li>{% endfor %}</ul>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

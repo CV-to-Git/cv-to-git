@@ -1,0 +1,74 @@
+{
+  "basics": {
+    "name": "Ana Torres",
+    "label": "PhD candidate in Economics",
+    "affiliation": "Example University",
+    "email": "ana.torres@example.edu",
+    "location": "City, Country",
+    "summary": "I study how household credit access shapes labor and migration decisions. I am on the 2027-28 job market.",
+    "cvUrl": "",
+    "profiles": [
+      { "network": "Google Scholar", "url": "https://scholar.google.com/" },
+      { "network": "GitHub", "url": "https://github.com/" },
+      { "network": "SSRN", "url": "https://www.ssrn.com/" }
+    ]
+  },
+  "research": {
+    "interests": ["Labor economics", "Development economics", "Applied microeconomics"],
+    "featured": {
+      "label": "Job market paper",
+      "title": "Remittances and Local Credit Markets: Evidence from a Banking Reform",
+      "coauthors": [],
+      "abstract": "This paper studies how a 2015 banking reform that expanded rural branch access changed the way migrant households use remittances. Using administrative loan records and a difference-in-differences design, I find that treated municipalities saw a 12 percent increase in household borrowing and a shift of remittances toward business investment.",
+      "links": [
+        { "label": "Paper (PDF)", "url": "https://example.com/jmp.pdf" },
+        { "label": "Slides", "url": "https://example.com/slides.pdf" }
+      ]
+    },
+    "papers": [
+      {
+        "title": "Credit Access and Return Migration",
+        "status": "Working paper",
+        "coauthors": ["Jordan Lee"],
+        "venue": "",
+        "year": "2026",
+        "abstract": "We study whether better local credit access changes the decision to return home after working abroad.",
+        "links": [{ "label": "Paper (PDF)", "url": "https://example.com/paper2.pdf" }]
+      },
+      {
+        "title": "Branch Closures and Informal Lending",
+        "status": "Published",
+        "coauthors": ["Sam Rivera"],
+        "venue": "Journal of Example Economics",
+        "year": "2025",
+        "abstract": "",
+        "links": []
+      }
+    ]
+  },
+  "education": [
+    { "institution": "Example University", "studyType": "PhD", "area": "Economics", "endDate": "2028 (expected)" },
+    { "institution": "Another University", "studyType": "MA", "area": "Economics", "endDate": "2021" }
+  ],
+  "teaching": [
+    { "course": "Microeconomic Theory", "role": "Teaching assistant", "institution": "Example University", "term": "Fall 2025" },
+    { "course": "Econometrics", "role": "Teaching assistant", "institution": "Example University", "term": "Spring 2025" }
+  ],
+  "awards": [
+    { "title": "Dissertation Fellowship", "awarder": "Example University", "date": "2026" }
+  ],
+  "talks": [
+    { "event": "Example Development Workshop", "date": "2026" }
+  ],
+  "references": [
+    { "name": "Prof. First Advisor", "title": "Professor of Economics", "institution": "Example University", "email": "advisor@example.edu" }
+  ],
+  "meta": {
+    "cvtogit": {
+      "sectionOrder": ["research", "education", "teaching", "awards", "talks", "references"],
+      "hiddenSections": ["references"],
+      "showEmail": true,
+      "showBadge": true
+    }
+  }
+}
