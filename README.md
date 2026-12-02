@@ -1,24 +1,9 @@
-# cvtogit academic template
+# CVtoGit academic template
 
-A fast, text-first academic website for GitHub Pages. All content lives in one file: `_data/resume.json`.
+A Jekyll site (no build step, works on GitHub Pages) that reads everything from `_data/resume.json`.
 
-## Publish it
-1. Create a repo from this template (or fork it).
-2. Settings > Pages > Deploy from branch > `main` / root.
-3. Edit `_data/resume.json` and commit. The site rebuilds in about a minute.
+**Change the design:** set `meta.cvtogit.theme` in `_data/resume.json` to one of `classic`, `ivory`, `sidebar`, `signal`, `market`.
+**Photo:** put an image in `assets/` and set `basics.image` to its path (square or portrait, at least 600 px wide). If empty, no photo is shown.
+**Sections:** `meta.cvtogit.sectionOrder` sets the order, `hiddenSections` hides sections, `showEmail` and `showBadge` toggle the email link and the footer.
 
-## What you can change in resume.json
-- `basics`: name, label, affiliation, summary, email, `cvUrl`, profile links.
-- `research.featured`: your job market paper or flagship paper (title, abstract, links).
-- `research.papers`: other papers. `status` is free text (Published, Under review, Working paper, Work in progress).
-- `education`, `teaching`, `awards`, `talks`, `references`.
-- `meta.cvtogit.sectionOrder`: order of sections on the page.
-- `meta.cvtogit.hiddenSections`: sections that exist in the data but are not shown (references are hidden by default).
-- `meta.cvtogit.showEmail`: show or hide the email link.
-- `meta.cvtogit.showBadge`: show or hide the "Built with cvtogit" footer.
-
-Empty sections are not rendered. To add a CV PDF, put it in `assets/` and set `cvUrl` to `assets/cv.pdf`.
-
-## Notes
-- All text is HTML-escaped when rendered.
-- No external fonts, scripts or trackers.
+Each design is one small file in `assets/css/themes/`. The HTML is shared, so content never changes when you switch.

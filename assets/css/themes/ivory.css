@@ -1,0 +1,10 @@
+/* Ivory: warm paper, serif type, centered. */
+:root{--bg:#faf7f0;--fg:#2a2622;--muted:#6b645b;--line:#e3dccf;--acc:#7a3b2e;--acc-soft:#f3ebdd;--pr:50%;
+--hf:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;--bf:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif}
+body{font-size:1.125rem}.shell{max-width:50rem}
+.top{padding:3.6rem 0 1rem;text-align:center}
+.id{display:flex;flex-direction:column;align-items:center;gap:1.6rem}.photo{width:240px;height:240px;border:6px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.who h1{font-weight:400;font-size:clamp(2.3rem,6vw,3.4rem);letter-spacing:.01em}.bio{margin-left:auto;margin-right:auto;text-align:left}
+.links,.nav ul{justify-content:center}.nav{margin-top:2rem;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec>h2{font-weight:400;font-variant:small-caps;letter-spacing:.07em;font-size:1.7rem;border-bottom:1px solid var(--line)}
+.feat{border-radius:2px}.btn{border-radius:2px}

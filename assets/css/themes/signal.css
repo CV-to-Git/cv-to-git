@@ -1,0 +1,10 @@
+/* Signal: dark header band with a large portrait, burgundy accent. */
+:root{--bg:#f6f6f8;--acc:#8b1e3f;--acc-soft:#fff;--pr:10px}
+.shell{max-width:none;padding:0}
+.top{background:#14181f;color:#fff}
+.id{max-width:68rem;margin:0 auto;padding:3.2rem 1.5rem 2.2rem;display:grid;grid-template-columns:280px 1fr;gap:3rem;align-items:center}.id.nophoto{grid-template-columns:1fr}
+.photo{width:280px;height:280px}.links a:hover{border-color:#fff;color:#fff}
+.nav{border-top:1px solid #2a303a}.nav ul{max-width:68rem;margin:0 auto;padding:.95rem 1.5rem}.nav a:hover{color:#fff}
+main,footer{max-width:68rem;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}.sec{max-width:54rem}
+.feat{background:#fff;box-shadow:0 6px 20px rgba(20,24,31,.08)}.sec>h2{border-bottom-color:#d8dbe2}
+@media(max-width:46rem){.id{grid-template-columns:1fr;gap:1.6rem}.photo{width:210px;height:210px}}

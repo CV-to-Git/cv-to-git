@@ -1,74 +1,37 @@
 {
-  "basics": {
-    "name": "Ana Torres",
-    "label": "PhD candidate in Economics",
-    "affiliation": "Example University",
-    "email": "ana.torres@example.edu",
-    "location": "City, Country",
-    "summary": "I study how household credit access shapes labor and migration decisions. I am on the 2027-28 job market.",
-    "cvUrl": "",
-    "profiles": [
-      { "network": "Google Scholar", "url": "https://scholar.google.com/" },
-      { "network": "GitHub", "url": "https://github.com/" },
-      { "network": "SSRN", "url": "https://www.ssrn.com/" }
-    ]
-  },
+  "basics": {"name": "Alex Rivera", "label": "PhD Candidate in Economics", "affiliation": "Example University", "email": "alex.rivera@example.edu", "location": "Department of Economics, Example City", "image": "assets/photo.svg",
+    "summary": "I am an applied microeconomist studying how labor markets respond to public policy, using administrative data. I am on the 2026-27 job market.",
+    "cvUrl": "files/cv.pdf",
+    "profiles": [{"network": "Google Scholar", "url": "https://scholar.google.com"}, {"network": "SSRN", "url": "https://ssrn.com"}, {"network": "ORCID", "url": "https://orcid.org"}]},
   "research": {
-    "interests": ["Labor economics", "Development economics", "Applied microeconomics"],
-    "featured": {
-      "label": "Job market paper",
-      "title": "Remittances and Local Credit Markets: Evidence from a Banking Reform",
-      "coauthors": [],
-      "abstract": "This paper studies how a 2015 banking reform that expanded rural branch access changed the way migrant households use remittances. Using administrative loan records and a difference-in-differences design, I find that treated municipalities saw a 12 percent increase in household borrowing and a shift of remittances toward business investment.",
-      "links": [
-        { "label": "Paper (PDF)", "url": "https://example.com/jmp.pdf" },
-        { "label": "Slides", "url": "https://example.com/slides.pdf" }
-      ]
-    },
+    "interests": ["Labor economics", "Public economics", "Applied econometrics"],
+    "featured": {"label": "Job market paper", "title": "Minimum Wages, Monitoring and the Quality of Matches", "coauthors": [],
+      "abstract": "I study how a large minimum wage increase changes who gets hired and how long matches last. Using linked employer-employee records, I find that firms hire fewer but more productive workers, and that separations fall among incumbents. A search model with monitoring costs rationalizes these patterns and implies modest welfare gains for low-wage workers.",
+      "links": [{"label": "PDF", "url": "files/jmp.pdf"}, {"label": "Slides", "url": "files/slides.pdf"}, {"label": "Online appendix", "url": "files/appendix.pdf"}]},
     "papers": [
-      {
-        "title": "Credit Access and Return Migration",
-        "status": "Working paper",
-        "coauthors": ["Jordan Lee"],
-        "venue": "",
-        "year": "2026",
-        "abstract": "We study whether better local credit access changes the decision to return home after working abroad.",
-        "links": [{ "label": "Paper (PDF)", "url": "https://example.com/paper2.pdf" }]
-      },
-      {
-        "title": "Branch Closures and Informal Lending",
-        "status": "Published",
-        "coauthors": ["Sam Rivera"],
-        "venue": "Journal of Example Economics",
-        "year": "2025",
-        "abstract": "",
-        "links": []
-      }
-    ]
-  },
+      {"title": "Training Subsidies and Job Mobility", "status": "Working paper", "venue": "", "year": "2026", "coauthors": ["Jordan Lee", "Sam Okafor"], "abstract": "We evaluate a workforce training subsidy using a staggered rollout across regions. Participants move to higher-paying firms within two years.", "links": [{"label": "PDF", "url": "files/training.pdf"}]},
+      {"title": "Commuting Costs and Labor Supply", "status": "Published", "venue": "Journal of Labor Economics", "year": "2025", "coauthors": ["Jordan Lee"], "abstract": "", "links": [{"label": "Journal", "url": "https://example.org/jole"}]},
+      {"title": "Firm Wage Premia After Automation", "status": "Work in progress", "venue": "", "year": "", "coauthors": [], "abstract": "", "links": []}
+    ]},
   "education": [
-    { "institution": "Example University", "studyType": "PhD", "area": "Economics", "endDate": "2028 (expected)" },
-    { "institution": "Another University", "studyType": "MA", "area": "Economics", "endDate": "2021" }
-  ],
+    {"institution": "Example University", "studyType": "PhD", "area": "Economics", "endDate": "Expected 2027"},
+    {"institution": "University of Somewhere", "studyType": "MSc", "area": "Economics", "endDate": "2021"},
+    {"institution": "College of Elsewhere", "studyType": "BA", "area": "Economics and Mathematics", "endDate": "2019"}],
   "teaching": [
-    { "course": "Microeconomic Theory", "role": "Teaching assistant", "institution": "Example University", "term": "Fall 2025" },
-    { "course": "Econometrics", "role": "Teaching assistant", "institution": "Example University", "term": "Spring 2025" }
-  ],
+    {"course": "Econometrics", "role": "Teaching assistant", "institution": "Example University", "term": "Fall 2025"},
+    {"course": "Labor Economics", "role": "Instructor", "institution": "Example University", "term": "Summer 2025"},
+    {"course": "Principles of Microeconomics", "role": "Teaching assistant", "institution": "Example University", "term": "2023-2024"}],
   "awards": [
-    { "title": "Dissertation Fellowship", "awarder": "Example University", "date": "2026" }
-  ],
+    {"title": "Dissertation Fellowship", "awarder": "Example University", "date": "2026"},
+    {"title": "Best Third-Year Paper", "awarder": "Department of Economics", "date": "2025"},
+    {"title": "Graduate Teaching Award", "awarder": "Example University", "date": "2024"}],
   "talks": [
-    { "event": "Example Development Workshop", "date": "2026" }
-  ],
+    {"event": "Annual Meeting of the Labor Economists Association", "date": "2026"},
+    {"event": "Midwest Economics Conference", "date": "2025"},
+    {"event": "Applied Microeconomics Seminar, Example University", "date": "2025"}],
   "references": [
-    { "name": "Prof. First Advisor", "title": "Professor of Economics", "institution": "Example University", "email": "advisor@example.edu" }
-  ],
-  "meta": {
-    "cvtogit": {
-      "sectionOrder": ["research", "education", "teaching", "awards", "talks", "references"],
-      "hiddenSections": ["references"],
-      "showEmail": true,
-      "showBadge": true
-    }
-  }
+    {"name": "Prof. Dana Whitfield", "title": "Professor of Economics", "institution": "Example University", "email": "dana.whitfield@example.edu"},
+    {"name": "Prof. Chris Moreno", "title": "Associate Professor", "institution": "Example University", "email": "chris.moreno@example.edu"},
+    {"name": "Prof. Priya Nair", "title": "Professor of Economics", "institution": "University of Somewhere", "email": "priya.nair@example.edu"}],
+  "meta": {"cvtogit": {"theme": "classic", "sectionOrder": ["research", "education", "teaching", "awards", "talks", "references"], "hiddenSections": [], "showEmail": true, "showBadge": true}}
 }

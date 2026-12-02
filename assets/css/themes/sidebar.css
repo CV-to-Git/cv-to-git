@@ -1,0 +1,12 @@
+/* Sidebar: navy column with a large portrait, content on the right. */
+:root{--acc:#1f3a5f;--acc-soft:#eef2f8;--side:#1f3a5f;--pr:12px}
+.shell{max-width:none;padding:0;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:1fr auto;min-height:100vh}
+.top{grid-row:1/span 2;background:var(--side);color:#fff;position:sticky;top:0;height:100vh;overflow:auto;padding:1.8rem 1.8rem}
+.id{display:block}.photo{width:100%;max-width:230px;height:auto;aspect-ratio:1/1;margin:0 0 1.2rem}
+.who h1{font-size:2rem}.role{font-size:1.05rem}.bio{font-size:.94rem;opacity:.9;margin-top:.8rem}
+.links a{border-color:rgba(255,255,255,.4)}.links a:hover{border-color:#fff;color:#fff}
+.links a.cv{background:#fff;border-color:#fff;color:var(--side)}.links a.cv:hover{color:var(--side)}
+.nav{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.25)}.nav ul{flex-direction:column;gap:.45rem}.nav a:hover{color:#fff}
+main{padding:1rem 3.5rem 2rem;max-width:56rem}footer{grid-column:2;padding:0 3.5rem 2.5rem}
+@media(max-width:60rem){.shell{display:block}.top{position:static;height:auto;padding:2rem 1.5rem}.id{display:grid;grid-template-columns:200px 1fr;gap:1.6rem;align-items:center}.id.nophoto{display:block}.photo{max-width:none}main,footer{padding-left:1.5rem;padding-right:1.5rem}}
+@media(max-width:38rem){.id{grid-template-columns:1fr}.photo{max-width:220px}}

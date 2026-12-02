@@ -1,5 +1,3 @@
-# Site settings. Content lives in _data/resume.json, not here.
-title: "Academic site"
-lang: en
+title: CVtoGit site
 exclude:
   - README.md
