@@ -1,13 +1,16 @@
 ---
 ---
+{%- comment -%} Missing-field handling: Jekyll's Liquid treats "nil != blank" as TRUE (LiquidJS, used by the preview, does not). So never compare to `blank`; strip each value into a string and compare to "". {%- endcomment -%}
 {%- assign d = site.data.resume -%}{%- assign b = d.basics -%}{%- assign r = d.research -%}{%- assign m = d.meta.cvtogit -%}
+{%- assign b_name = b.name | strip -%}{%- assign b_label = b.label | strip -%}{%- assign b_aff = b.affiliation | strip -%}{%- assign b_loc = b.location | strip -%}{%- assign b_sum = b.summary | strip -%}{%- assign b_img = b.image | strip -%}{%- assign b_cv = b.cvUrl | strip -%}{%- assign b_email = b.email | strip -%}
+{%- assign f_title = r.featured.title | strip -%}
 {%- assign theme = m.theme | default: "classic" -%}
 {%- unless theme == "classic" or theme == "ivory" or theme == "sidebar" or theme == "signal" or theme == "market" -%}{%- assign theme = "classic" -%}{%- endunless -%}
 {%- assign order = m.sectionOrder -%}{%- unless order -%}{%- assign order = "research,education,teaching,awards,talks,references" | split: "," -%}{%- endunless -%}
 {%- assign hidden = m.hiddenSections -%}{%- assign shown = "" -%}
 {%- for id in order -%}{%- unless hidden contains id -%}{%- assign has = false -%}
 {%- case id -%}
-{%- when "research" -%}{%- if r.featured.title != blank or r.papers.size > 0 or r.interests.size > 0 -%}{%- assign has = true -%}{%- endif -%}
+{%- when "research" -%}{%- if f_title != "" or r.papers.size > 0 or r.interests.size > 0 -%}{%- assign has = true -%}{%- endif -%}
 {%- when "education" -%}{%- if d.education.size > 0 -%}{%- assign has = true -%}{%- endif -%}
 {%- when "teaching" -%}{%- if d.teaching.size > 0 -%}{%- assign has = true -%}{%- endif -%}
 {%- when "awards" -%}{%- if d.awards.size > 0 -%}{%- assign has = true -%}{%- endif -%}
@@ -21,31 +24,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ b.name | escape }}{% if b.label != blank %} · {{ b.label | escape }}{% endif %}</title>
-<meta name="description" content="{{ b.summary | truncate: 160 | escape }}">
+<title>{{ b_name | escape }}{% if b_label != "" %} · {{ b_label | escape }}{% endif %}</title>
+<meta name="description" content="{{ b_sum | truncate: 160 | escape }}">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/themes/{{ theme }}.css">
 </head>
 <body class="t-{{ theme }}">
 <div class="shell">
 <div class="top">
-<header class="id{% unless b.image != blank %} nophoto{% endunless %}">
-{%- if b.image != blank -%}<img class="photo" src="{{ b.image | escape }}" alt="Portrait of {{ b.name | escape }}">{%- endif -%}
+<header class="id{% if b_img == "" %} nophoto{% endif %}">
+{%- if b_img != "" -%}<img class="photo" src="{{ b_img | escape }}" alt="Portrait of {{ b_name | escape }}">{%- endif -%}
 <div class="who">
-<h1>{{ b.name | escape }}</h1>
-{%- if b.label != blank or b.affiliation != blank %}<p class="role">{{ b.label | escape }}{% if b.label != blank and b.affiliation != blank %}, {% endif %}{{ b.affiliation | escape }}</p>{% endif -%}
-{%- if b.location != blank %}<p class="loc">{{ b.location | escape }}</p>{% endif -%}
-{%- if b.summary != blank %}<p class="bio">{{ b.summary | escape }}</p>{% endif %}
+<h1>{{ b_name | escape }}</h1>
+{%- if b_label != "" or b_aff != "" %}<p class="role">{{ b_label | escape }}{% if b_label != "" and b_aff != "" %}, {% endif %}{{ b_aff | escape }}</p>{% endif -%}
+{%- if b_loc != "" %}<p class="loc">{{ b_loc | escape }}</p>{% endif -%}
+{%- if b_sum != "" %}<p class="bio">{{ b_sum | escape }}</p>{% endif %}
 <ul class="links">
-{%- if b.cvUrl != blank %}<li><a class="cv" href="{{ b.cvUrl | escape }}">Download CV</a></li>{% endif -%}
-{%- if b.email != blank and m.showEmail != false %}<li><a href="mailto:{{ b.email | escape }}">Email</a></li>{% endif -%}
-{%- for p in b.profiles %}{% assign u = p.url | downcase | strip %}{% unless u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<li><a href="{{ p.url | escape }}">{{ p.network | escape }}</a></li>{% endunless %}{% endfor -%}
+{%- if b_cv != "" %}<li><a class="cv" href="{{ b_cv | escape }}">Download CV</a></li>{% endif -%}
+{%- if b_email != "" and m.showEmail != false %}<li><a href="mailto:{{ b_email | escape }}">Email</a></li>{% endif -%}
+{%- for p in b.profiles %}{% assign u = p.url | strip | downcase %}{% assign pn = p.network | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<li><a href="{{ p.url | strip | escape }}">{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}</a></li>{% endunless %}{% endfor -%}
 </ul>
 </div>
 </header>
+{%- if ids.size > 0 %}
 <nav class="nav" aria-label="Sections"><ul>
-{%- for id in ids -%}<li><a href="#{{ id }}">{% case id %}{% when "talks" %}Presentations{% when "awards" %}Awards{% else %}{{ id | capitalize }}{% endcase %}</a></li>{%- endfor -%}
+{%- for id in ids -%}{%- if id != "" -%}<li><a href="#{{ id }}">{% case id %}{% when "talks" %}Presentations{% when "awards" %}Awards{% else %}{{ id | capitalize }}{% endcase %}</a></li>{%- endif -%}{%- endfor -%}
 </ul></nav>
+{%- endif %}
 </div>
 <main>
 {%- for id in ids -%}
@@ -53,43 +58,45 @@
 {%- when "research" %}
 <section class="sec" id="research"><h2>Research</h2>
 {%- if r.interests.size > 0 %}<p class="fields"><b>Research interests:</b> {{ r.interests | join: ", " | escape }}</p>{% endif -%}
-{%- if r.featured.title != blank -%}{%- assign f = r.featured %}
-<article class="feat"><p class="tagl">{{ f.label | default: "Featured paper" | escape }}</p><h3>{{ f.title | escape }}</h3>
+{%- if f_title != "" -%}{%- assign f = r.featured %}{%- assign f_abs = f.abstract | strip -%}{%- assign f_lab = f.label | strip -%}
+<article class="feat"><p class="tagl">{% if f_lab != "" %}{{ f_lab | escape }}{% else %}Featured paper{% endif %}</p><h3>{{ f_title | escape }}</h3>
 {%- if f.coauthors.size > 0 %}<p class="meta">with {{ f.coauthors | join: ", " | escape }}</p>{% endif -%}
-{%- if f.abstract != blank %}<details class="abs" open><summary>Abstract</summary><p>{{ f.abstract | escape | newline_to_br }}</p></details>{% endif -%}
-{%- if f.links.size > 0 %}<p class="btns">{% for l in f.links %}{% assign u = l.url | downcase | strip %}{% unless u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | escape }}">{{ l.label | escape }}</a>{% endunless %}{% endfor %}</p>{% endif -%}
+{%- if f_abs != "" %}<details class="abs" open><summary>Abstract</summary><p>{{ f_abs | escape | newline_to_br }}</p></details>{% endif -%}
+{%- if f.links.size > 0 %}<p class="btns">{% for l in f.links %}{% assign u = l.url | strip | downcase %}{% assign ll = l.label | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}Link{% endif %}</a>{% endunless %}{% endfor %}</p>{% endif -%}
 </article>
 {%- endif -%}
-{%- if r.papers.size > 0 %}{% if r.featured.title != blank %}<h3 class="sub">Other papers</h3>{% else %}<h3 class="sub">Papers</h3>{% endif -%}
+{%- if r.papers.size > 0 %}{% if f_title != "" %}<h3 class="sub">Other papers</h3>{% else %}<h3 class="sub">Papers</h3>{% endif -%}
 {%- for p in r.papers %}
-<article class="paper"><h3>{{ p.title | escape }}</h3>
-{%- capture meta %}{{ p.status }}{% if p.venue != blank %}{% if p.status != blank %} · {% endif %}{{ p.venue }}{% endif %}{% if p.year != blank %} ({{ p.year }}){% endif %}{% endcapture -%}
-{%- if meta != blank %}<p class="meta">{{ meta | strip | escape }}</p>{% endif -%}
+{%- assign p_title = p.title | strip -%}{%- assign p_stat = p.status | strip -%}{%- assign p_ven = p.venue | strip -%}{%- assign p_year = p.year | strip -%}{%- assign p_abs = p.abstract | strip -%}
+<article class="paper"><h3>{{ p_title | escape }}</h3>
+{%- capture pmeta %}{{ p_stat }}{% if p_ven != "" %}{% if p_stat != "" %} · {% endif %}{{ p_ven }}{% endif %}{% if p_year != "" %}{% if p_stat != "" or p_ven != "" %} {% endif %}({{ p_year }}){% endif %}{% endcapture -%}
+{%- assign pmeta = pmeta | strip -%}
+{%- if pmeta != "" %}<p class="meta">{{ pmeta | escape }}</p>{% endif -%}
 {%- if p.coauthors.size > 0 %}<p class="meta">with {{ p.coauthors | join: ", " | escape }}</p>{% endif -%}
-{%- if p.abstract != blank %}<details class="abs"><summary>Abstract</summary><p>{{ p.abstract | escape | newline_to_br }}</p></details>{% endif -%}
-{%- if p.links.size > 0 %}<p class="btns">{% for l in p.links %}{% assign u = l.url | downcase | strip %}{% unless u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | escape }}">{{ l.label | escape }}</a>{% endunless %}{% endfor %}</p>{% endif -%}
+{%- if p_abs != "" %}<details class="abs"><summary>Abstract</summary><p>{{ p_abs | escape | newline_to_br }}</p></details>{% endif -%}
+{%- if p.links.size > 0 %}<p class="btns">{% for l in p.links %}{% assign u = l.url | strip | downcase %}{% assign ll = l.label | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}Link{% endif %}</a>{% endunless %}{% endfor %}</p>{% endif -%}
 </article>
 {%- endfor -%}{%- endif %}
 </section>
 {%- when "education" %}
 <section class="sec" id="education"><h2>Education</h2><ul class="rows">
-{%- for e in d.education %}<li><span><b>{{ e.institution | escape }}</b>{% capture deg %}{{ e.studyType }}{% if e.area != blank %}{% if e.studyType != blank %}, {% endif %}{{ e.area }}{% endif %}{% endcapture %}{% if deg != blank %}<small>{{ deg | escape }}</small>{% endif %}</span><span class="when">{{ e.endDate | escape }}</span></li>{% endfor -%}
+{%- for e in d.education %}{% assign e_st = e.studyType | strip %}{% assign e_ar = e.area | strip %}{% assign e_dt = e.endDate | strip %}{% capture deg %}{{ e_st }}{% if e_ar != "" %}{% if e_st != "" %}, {% endif %}{{ e_ar }}{% endif %}{% endcapture %}<li><span><b>{{ e.institution | strip | escape }}</b>{% if deg != "" %}<small>{{ deg | escape }}</small>{% endif %}</span>{% if e_dt != "" %}<span class="when">{{ e_dt | escape }}</span>{% endif %}</li>{% endfor -%}
 </ul></section>
 {%- when "teaching" %}
 <section class="sec" id="teaching"><h2>Teaching</h2><ul class="rows">
-{%- for t in d.teaching %}<li><span><b>{{ t.course | escape }}</b>{% capture rl %}{{ t.role }}{% if t.institution != blank %}{% if t.role != blank %}, {% endif %}{{ t.institution }}{% endif %}{% endcapture %}{% if rl != blank %}<small>{{ rl | escape }}</small>{% endif %}</span><span class="when">{{ t.term | escape }}</span></li>{% endfor -%}
+{%- for t in d.teaching %}{% assign t_ro = t.role | strip %}{% assign t_in = t.institution | strip %}{% assign t_tm = t.term | strip %}{% capture rl %}{{ t_ro }}{% if t_in != "" %}{% if t_ro != "" %}, {% endif %}{{ t_in }}{% endif %}{% endcapture %}<li><span><b>{{ t.course | strip | escape }}</b>{% if rl != "" %}<small>{{ rl | escape }}</small>{% endif %}</span>{% if t_tm != "" %}<span class="when">{{ t_tm | escape }}</span>{% endif %}</li>{% endfor -%}
 </ul></section>
 {%- when "awards" %}
 <section class="sec" id="awards"><h2>Awards</h2><ul class="rows">
-{%- for a in d.awards %}<li><span><b>{{ a.title | escape }}</b>{% if a.awarder != blank %}<small>{{ a.awarder | escape }}</small>{% endif %}</span><span class="when">{{ a.date | escape }}</span></li>{% endfor -%}
+{%- for a in d.awards %}{% assign a_aw = a.awarder | strip %}{% assign a_dt = a.date | strip %}<li><span><b>{{ a.title | strip | escape }}</b>{% if a_aw != "" %}<small>{{ a_aw | escape }}</small>{% endif %}</span>{% if a_dt != "" %}<span class="when">{{ a_dt | escape }}</span>{% endif %}</li>{% endfor -%}
 </ul></section>
 {%- when "talks" %}
 <section class="sec" id="talks"><h2>Presentations</h2><ul class="rows">
-{%- for t in d.talks %}<li><span>{{ t.event | escape }}</span><span class="when">{{ t.date | escape }}</span></li>{% endfor -%}
+{%- for t in d.talks %}{% assign t_dt = t.date | strip %}<li><span>{{ t.event | strip | escape }}</span>{% if t_dt != "" %}<span class="when">{{ t_dt | escape }}</span>{% endif %}</li>{% endfor -%}
 </ul></section>
 {%- when "references" %}
 <section class="sec" id="references"><h2>References</h2><div class="refs">
-{%- for x in d.references %}<div><b>{{ x.name | escape }}</b><small>{{ x.title | escape }}{% if x.institution != blank %}, {{ x.institution | escape }}{% endif %}</small>{% if x.email != blank %}<a href="mailto:{{ x.email | escape }}">{{ x.email | escape }}</a>{% endif %}</div>{% endfor -%}
+{%- for x in d.references %}{% assign x_ti = x.title | strip %}{% assign x_in = x.institution | strip %}{% assign x_em = x.email | strip %}{% capture x_sub %}{{ x_ti }}{% if x_in != "" %}{% if x_ti != "" %}, {% endif %}{{ x_in }}{% endif %}{% endcapture %}<div><b>{{ x.name | strip | escape }}</b>{% if x_sub != "" %}<small>{{ x_sub | escape }}</small>{% endif %}{% if x_em != "" %}<a href="mailto:{{ x_em | escape }}">{{ x_em | escape }}</a>{% endif %}</div>{% endfor -%}
 </div></section>
 {%- endcase -%}
 {%- endfor %}
