@@ -6,6 +6,7 @@
 {%- assign f_title = r.featured.title | strip -%}
 {%- assign theme = m.theme | default: "classic" -%}
 {%- unless theme == "classic" or theme == "ivory" or theme == "sidebar" or theme == "signal" or theme == "market" -%}{%- assign theme = "classic" -%}{%- endunless -%}
+{%- assign pal = m.palette | strip -%}{%- unless pal == "ocean" or pal == "plum" or pal == "ember" or pal == "forest" or pal == "graphite" -%}{%- assign pal = "" -%}{%- endunless -%}
 {%- assign order = m.sectionOrder -%}{%- unless order -%}{%- assign order = "research,education,teaching,awards,talks,references" | split: "," -%}{%- endunless -%}
 {%- assign hidden = m.hiddenSections -%}{%- assign shown = "" -%}
 {%- for id in order -%}{%- unless hidden contains id -%}{%- assign has = false -%}
@@ -29,12 +30,8 @@
 <meta name="description" content="{{ b_sum | truncate: 160 | escape }}">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/themes/{{ theme }}.css">
-{%- assign acc = m.accent | strip -%}{%- assign accon = m.accentText | strip -%}
-{%- if acc.size == 7 and acc contains "#" -%}{%- unless acc contains ";" or acc contains "}" or acc contains "{" or acc contains "<" or acc contains "(" or acc contains " " or acc contains '"' -%}
-<style>:root{--acc:{{ acc | escape }};{% if accon.size == 7 and accon contains "#" %}{% unless accon contains ";" or accon contains "}" or accon contains "{" or accon contains "<" or accon contains "(" or accon contains " " or accon contains '"' %}--on-acc:{{ accon | escape }};{% endunless %}{% endif %}}</style>
-{%- endunless -%}{%- endif -%}
 </head>
-<body class="t-{{ theme }}">
+<body class="t-{{ theme }}"{% if pal != "" %} data-palette="{{ pal }}"{% endif %}>
 <div class="bar"><div class="bar-in">
 <a class="bar-name" href="#top" title="Back to top">{{ b_name | escape }}</a>
 {%- if ids.size > 0 %}<nav class="bar-nav" aria-label="Sections"><ul>{{ navitems }}</ul></nav>{% endif -%}

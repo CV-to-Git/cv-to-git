@@ -1,9 +1,9 @@
 /* CVtoGit template: shared structure. Themes only change variables and layout.
-   Accent: a site can override --acc (and --on-acc) from resume.json; the soft tint is derived from it. */
+   Palettes: a site picks one in resume.json (meta.cvtogit.palette). Each theme file defines body[data-palette="..."] blocks that override its colour variables. */
 :root{--bg:#fff;--fg:#1d232b;--muted:#5d6672;--line:#e2e5ea;--acc:#1f6f4a;--acc-soft:#eef6f1;--on-acc:#fff;--pr:14px;
 --hf:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bf:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
-@supports (color:color-mix(in srgb,red,blue)){:root{--acc-soft:color-mix(in srgb,var(--acc) 8%,var(--bg))}}
+@supports (color:color-mix(in srgb,red,blue)){body{--acc-soft:color-mix(in srgb,var(--acc) 8%,var(--bg))}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:3.75rem}
 body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.65 var(--bf);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 a{color:var(--acc)}h1,h2,h3{font-family:var(--hf);line-height:1.15;margin:0;color:inherit}

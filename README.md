@@ -23,7 +23,7 @@ If the site stops updating after an edit, the file probably has a typo, usually 
 * **Design:** set `theme` to `classic`, `ivory`, `sidebar`, `signal` or `market`. The content never changes when you switch.
 * **Sections:** `sectionOrder` sets the order, and `hiddenSections` hides sections (for example `["references"]`).
 * **Email:** `showEmail` (`true` or `false`) shows or hides your email link.
-* **Accent colour:** optional. Add `"accent": "#1f5fbf"` (six-digit hex) to `meta.cvtogit` to recolour buttons, labels and links. If the colour is very light, also add `"accentText": "#000000"` so button text stays readable. Remove it to go back to the design's own colour.
+* **Palette:** optional. Add `"palette": "ocean"` to `meta.cvtogit` to recolour the whole design. Palettes: `ocean`, `plum`, `ember`, `forest`, `graphite` (Classic has no `forest`). Leave it out for the design's original colours.
 * **Footer link:** `showBadge` shows or hides the small "Built with CVtoGit" link. It is on by default and we would appreciate you keeping it.
 
 ## Photo and CV file
