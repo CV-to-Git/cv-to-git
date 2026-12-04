@@ -1,7 +1,7 @@
 /* CVtoGit template: shared structure. Themes only change variables and layout. */
 :root{--bg:#fff;--fg:#1d232b;--muted:#5d6672;--line:#dfe3e8;--acc:#1f6f4a;--acc-soft:#eef6f1;--on-acc:#fff;--pr:14px;
 --hf:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bf:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:3.75rem}
 body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.65 var(--bf);-webkit-text-size-adjust:100%}
 a{color:var(--acc)}h1,h2,h3{font-family:var(--hf);line-height:1.15;margin:0;color:inherit}
 .shell{max-width:56rem;margin:0 auto;padding:0 1.5rem}
@@ -33,4 +33,20 @@ h3.sub{font-size:1.05rem;margin:1.8rem 0 .2rem;color:var(--muted);text-transform
 .refs div{border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem}.refs small,.refs a{display:block;font-size:.93rem}.refs small{color:var(--muted)}
 footer{padding:3rem 0;color:var(--muted);font-size:.88rem}
 @media(max-width:44rem){.rows li{grid-template-columns:1fr}.when{text-align:left}.feat{padding:1.2rem}}
-@media print{.nav,footer{display:none}}
+/* Sticky bar: name (back to top), section links, CV. Stays in view while scrolling. */
+.bar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:56rem;margin:0 auto;padding:.55rem 1.5rem;display:flex;align-items:center;gap:1.2rem}
+.bar-name{font-family:var(--hf);font-weight:600;font-size:1rem;color:inherit;text-decoration:none;white-space:nowrap;max-width:15rem;overflow:hidden;text-overflow:ellipsis}
+.bar-name:before{content:"\2191";margin-right:.5em;color:var(--acc)}
+.bar-nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.bar-nav::-webkit-scrollbar{display:none}
+.bar-nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:1.3rem;width:max-content}
+.bar-nav a{display:block;padding:.25rem 0;color:inherit;text-decoration:none;font-size:.93rem;font-weight:500;opacity:.8;white-space:nowrap}.bar-nav a:hover{opacity:1;color:var(--acc)}
+.bar-cv{flex:none;padding:.2rem .85rem;border-radius:99px;background:var(--acc);color:var(--on-acc);font-size:.88rem;font-weight:600;text-decoration:none}.bar-cv:hover{filter:brightness(.92)}
+.bar a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.top .nav{display:none}
+/* Where supported, the name fades in once the big header has scrolled away. */
+@supports (animation-timeline:scroll()){.bar-name{opacity:0;visibility:hidden;animation:bar-name linear both;animation-timeline:scroll(root);animation-range:200px 320px}}
+@keyframes bar-name{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+@media(max-width:40rem){.bar-in{padding:.5rem 1rem;gap:.8rem}.bar-name{max-width:8rem}.bar-cv{display:none}.bar-nav ul{gap:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.nav,footer{display:none}}

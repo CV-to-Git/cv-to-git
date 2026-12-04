@@ -8,3 +8,6 @@ body{font-size:1.125rem}.shell{max-width:50rem}
 .links,.nav ul{justify-content:center}.nav{margin-top:2rem;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sec>h2{font-weight:400;font-variant:small-caps;letter-spacing:.07em;font-size:1.7rem;border-bottom:1px solid var(--line)}
 .feat{border-radius:2px}.btn{border-radius:2px}
+.bar{background:rgba(250,247,240,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.bar-in{max-width:50rem}
+.bar-name{font-weight:400;font-style:italic;font-size:1.05rem}.bar-nav a{font-variant:small-caps;letter-spacing:.07em;font-size:1rem}
+.bar-cv{border-radius:2px;font-variant:small-caps;letter-spacing:.06em;font-size:.95rem}

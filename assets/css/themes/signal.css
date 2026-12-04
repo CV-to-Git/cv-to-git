@@ -8,3 +8,5 @@
 main,footer{max-width:68rem;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}.sec{max-width:54rem}
 .feat{background:#fff;box-shadow:0 6px 20px rgba(20,24,31,.08)}.sec>h2{border-bottom-color:#d8dbe2}
 @media(max-width:46rem){.id{grid-template-columns:1fr;gap:1.6rem}.photo{width:210px;height:210px}}
+.bar{background:#14181f;color:#fff;border-bottom:1px solid #2a303a}.bar-in{max-width:68rem}
+.bar-name:before{color:#e8a5b8}.bar-nav a:hover{color:#fff;opacity:1}.bar-cv{border-radius:6px}

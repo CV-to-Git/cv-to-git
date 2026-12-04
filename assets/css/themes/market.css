@@ -1,9 +1,11 @@
 /* Market: centered, blue, with the featured paper as a bold panel. */
 :root{--bg:#fff;--acc:#1e3a8a;--acc-soft:#eef2fb;--pr:50%}
-.shell{max-width:none;padding:0}.top{text-align:center;background:linear-gradient(#eef2fb,#fff 90%);padding:3.4rem 1.5rem 0}.top>*{max-width:54rem;margin-left:auto;margin-right:auto}
+.shell{max-width:none;padding:0}.top{text-align:center;background:linear-gradient(#eef2fb,#fff 90%);padding:3rem 1.5rem 1.2rem}.top>*{max-width:54rem;margin-left:auto;margin-right:auto}
 main,footer{max-width:54rem;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}
 .id{display:flex;flex-direction:column;align-items:center;gap:1.5rem}.photo{width:260px;height:260px;border:6px solid #fff;box-shadow:0 8px 24px rgba(30,58,138,.18)}
 .bio{margin-left:auto;margin-right:auto;text-align:left}.links,.nav ul{justify-content:center}.nav{margin-top:1.8rem;padding:.8rem 0}
 .feat{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:1.9rem 2rem}.feat .tagl,.feat .meta,.feat .abs summary{color:#cfd9f6}.feat .btn{color:#fff;border-color:#fff}.feat .btn:hover{background:#fff;color:var(--acc)}
 .sec>h2{border-bottom:0;border-left:5px solid var(--acc);padding:0 0 0 .8rem;margin-bottom:1.2rem}
 @media(max-width:40rem){.photo{width:210px;height:210px}}
+.bar{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:0;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(30,58,138,.07)}.bar-in{max-width:54rem}
+.bar-name{color:var(--acc);font-weight:700}.bar-nav a:hover{color:var(--acc)}.bar-cv{border-radius:8px}

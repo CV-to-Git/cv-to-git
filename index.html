@@ -19,6 +19,7 @@
 {%- endcase -%}
 {%- if has -%}{%- assign shown = shown | append: id | append: "," -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
 {%- assign ids = shown | split: "," -%}
+{%- capture navitems -%}{%- for id in ids -%}{%- if id != "" -%}<li><a href="#{{ id }}">{% case id %}{% when "talks" %}Presentations{% when "awards" %}Awards{% else %}{{ id | capitalize }}{% endcase %}</a></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,7 +31,12 @@
 <link rel="stylesheet" href="assets/css/themes/{{ theme }}.css">
 </head>
 <body class="t-{{ theme }}">
-<div class="shell">
+<div class="bar"><div class="bar-in">
+<a class="bar-name" href="#top" title="Back to top">{{ b_name | escape }}</a>
+{%- if ids.size > 0 %}<nav class="bar-nav" aria-label="Sections"><ul>{{ navitems }}</ul></nav>{% endif -%}
+{%- if b_cv != "" %}<a class="bar-cv" href="{{ b_cv | escape }}">CV</a>{% endif %}
+</div></div>
+<div class="shell" id="top">
 <div class="top">
 <header class="id{% if b_img == "" %} nophoto{% endif %}">
 {%- if b_img != "" -%}<img class="photo" src="{{ b_img | escape }}" alt="Portrait of {{ b_name | escape }}">{%- endif -%}
@@ -47,9 +53,7 @@
 </div>
 </header>
 {%- if ids.size > 0 %}
-<nav class="nav" aria-label="Sections"><ul>
-{%- for id in ids -%}{%- if id != "" -%}<li><a href="#{{ id }}">{% case id %}{% when "talks" %}Presentations{% when "awards" %}Awards{% else %}{{ id | capitalize }}{% endcase %}</a></li>{%- endif -%}{%- endfor -%}
-</ul></nav>
+<nav class="nav" aria-label="Sections"><ul>{{ navitems }}</ul></nav>
 {%- endif %}
 </div>
 <main>
