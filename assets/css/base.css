@@ -1,0 +1,58 @@
+/* CVtoGit template: shared structure. Themes only change variables and layout.
+   Palettes: a site picks one in resume.json (meta.cvtogit.palette). Each theme file defines body[data-palette="..."] blocks that override its colour variables. */
+:root{--bg:#fff;--fg:#1d232b;--muted:#5d6672;--line:#e2e5ea;--acc:#1f6f4a;--acc-soft:#eef6f1;--on-acc:#fff;--pr:14px;
+--hf:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bf:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+@supports (color:color-mix(in srgb,red,blue)){body{--acc-soft:color-mix(in srgb,var(--acc) 8%,var(--bg))}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:3.75rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.65 var(--bf);-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+a{color:var(--acc)}h1,h2,h3{font-family:var(--hf);line-height:1.15;margin:0;color:inherit}
+.shell{max-width:56rem;margin:0 auto;padding:0 1.5rem}
+.photo{display:block;width:200px;height:200px;object-fit:cover;border-radius:var(--pr);background:var(--line)}
+.who h1{font-size:clamp(2.1rem,5vw,3.1rem);letter-spacing:-.015em}
+.role{font-size:1.2rem;margin:.45rem 0 0}.loc{margin:.2rem 0 0;opacity:.7;font-size:.98rem}
+.bio{margin:1.1rem 0 0;max-width:40rem}
+.links{list-style:none;padding:0;margin:1.3rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.links a{display:inline-block;padding:.34rem .95rem;border:1px solid currentColor;border-radius:99px;text-decoration:none;font-size:.92rem;color:inherit;opacity:.92;transition:border-color .15s,color .15s,background .15s}
+.links a:hover{border-color:var(--acc);color:var(--acc);opacity:1}
+.links a.cv{background:var(--acc);border-color:var(--acc);color:var(--on-acc);opacity:1;font-weight:600}.links a.cv:hover{filter:brightness(.92);color:var(--on-acc)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}.nav a{text-decoration:none;color:inherit;font-weight:500;font-size:.95rem;opacity:.8}.nav a:hover{opacity:1;color:var(--acc)}
+main{min-width:0}.sec{padding:2.6rem 0 .2rem;scroll-margin-top:1rem}
+.sec>h2{font-size:1.5rem;letter-spacing:-.01em;margin:0 0 1.1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+h3.sub{font-size:.8rem;margin:2rem 0 .1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.fields{margin:0 0 1.5rem;color:var(--muted)}.fields b{color:var(--fg)}
+.feat{background:var(--acc-soft);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:1.6rem 1.7rem;margin:0 0 1rem}
+.tagl{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.feat h3{font-size:1.45rem;margin:.4rem 0 .3rem;letter-spacing:-.01em}.paper h3{font-size:1.12rem;margin:0 0 .2rem;font-weight:650}
+.meta{margin:.1rem 0 0;color:var(--muted);font-size:.95rem}
+.abs{margin:.9rem 0 0;font-size:.98rem}.abs summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:.5rem}
+.abs summary::-webkit-details-marker{display:none}
+.abs summary::before{content:"";width:.42rem;height:.42rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.abs[open] summary::before{transform:rotate(45deg)}.abs p{margin:.6rem 0 0;max-width:42rem}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
+.btn{display:inline-block;padding:.3rem .85rem;border:1px solid var(--acc);border-radius:6px;font-size:.9rem;font-weight:600;text-decoration:none;color:var(--acc);background:transparent;transition:background .15s,color .15s}.btn:hover{background:var(--acc);color:var(--on-acc)}
+.paper{padding:1.2rem 0;border-bottom:1px solid var(--line)}.paper:last-child{border-bottom:0}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:0 2rem;padding:.75rem 0;border-bottom:1px solid var(--line)}.rows li:last-child{border-bottom:0}
+.rows b{font-weight:600}.rows small{display:block;color:var(--muted);font-size:.94rem}.when{color:var(--muted);font-size:.94rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.refs div{border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem}.refs small,.refs a{display:block;font-size:.93rem}.refs small{color:var(--muted)}
+footer{padding:3rem 0;color:var(--muted);font-size:.88rem}
+@media(max-width:44rem){.rows li{grid-template-columns:1fr}.when{text-align:left}.feat{padding:1.2rem}}
+/* Sticky bar: name (back to top), section links, CV. Stays in view while scrolling. */
+.bar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:56rem;margin:0 auto;padding:.55rem 1.5rem;display:flex;align-items:center;gap:1.2rem}
+.bar-name{font-family:var(--hf);font-weight:600;font-size:1rem;color:inherit;text-decoration:none;white-space:nowrap;max-width:15rem;overflow:hidden;text-overflow:ellipsis}
+.bar-name:before{content:"\2191";margin-right:.5em;color:var(--acc)}
+.bar-nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.bar-nav::-webkit-scrollbar{display:none}
+.bar-nav ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:1.3rem;width:max-content}
+.bar-nav a{display:block;padding:.25rem 0;color:inherit;text-decoration:none;font-size:.93rem;font-weight:500;opacity:.8;white-space:nowrap}.bar-nav a:hover{opacity:1;color:var(--acc)}
+.bar-cv{flex:none;padding:.2rem .85rem;border-radius:99px;background:var(--acc);color:var(--on-acc);font-size:.88rem;font-weight:600;text-decoration:none}.bar-cv:hover{filter:brightness(.92)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+.top .nav{display:none}
+/* Where supported, the name fades in once the big header has scrolled away. */
+@supports (animation-timeline:scroll()){.bar-name{opacity:0;visibility:hidden;animation:bar-name linear both;animation-timeline:scroll(root);animation-range:200px 320px}}
+@keyframes bar-name{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+@media(max-width:40rem){.bar-in{padding:.5rem 1rem;gap:.8rem}.bar-name{max-width:8rem}.bar-cv{display:none}.bar-nav ul{gap:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.bar,.nav,footer{display:none}}
