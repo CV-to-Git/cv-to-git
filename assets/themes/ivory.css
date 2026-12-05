@@ -1,0 +1,43 @@
+/* Ivory: warm paper, serif type, centered, oxblood accent. A printed-monograph feel. */
+:root{--bg:#f8f3e8;--fg:#2a2420;--muted:#6f655a;--line:#e0d6c3;--acc:#7b2d26;--pr:50%;--paper:#fffcf5;--dot:#c3b69f;
+--hf:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;--bf:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif}
+body{font-size:1.125rem;line-height:1.7}.shell{max-width:46rem}
+.top{padding:3.8rem 0 .6rem;text-align:center}
+.id{display:flex;flex-direction:column;align-items:center;gap:1.7rem}
+.photo{width:190px;height:190px;box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--acc),0 0 0 11px var(--bg),0 0 0 12px var(--line)}
+.who h1{font-weight:400;font-size:clamp(2.4rem,6vw,3.4rem);letter-spacing:.005em}
+.role{font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:.6rem}
+.loc{font-variant:small-caps;letter-spacing:.09em;opacity:1;color:var(--muted);font-size:1rem}
+.bio{margin:1.4rem auto 0;max-width:36rem;text-align:center;font-size:1.05rem;text-wrap:pretty}
+.links{justify-content:center;margin-top:1.5rem;gap:.4rem 1.3rem}
+.links a{border:0;border-bottom:1px solid var(--acc);border-radius:0;padding:.05rem 0;color:var(--acc);font-size:1rem}.links a:hover{color:var(--fg);border-bottom-color:var(--fg)}
+.links a.cv{border:1px solid var(--acc);border-radius:2px;padding:.28rem 1.05rem;font-variant:small-caps;letter-spacing:.07em;font-size:1.02rem}.links a.cv:hover{color:var(--on-acc);filter:brightness(.9)}
+.who::after{content:"\2766";display:block;margin-top:2.2rem;color:var(--acc);font-size:1.3rem;opacity:.8}
+.sec{padding:2.2rem 0 .4rem}
+.sec>h2{display:flex;align-items:center;gap:1.3rem;font-weight:400;font-variant:small-caps;letter-spacing:.1em;font-size:1.6rem;border:0;padding:0;margin-bottom:1.3rem;justify-content:center}
+.sec>h2::before,.sec>h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.fields{text-align:center;font-style:italic}.fields b{font-style:normal}
+h3.sub{text-align:center;font-weight:400;font-variant:small-caps;letter-spacing:.12em;font-size:1.05rem;text-transform:none;margin-top:2.2rem}
+.feat{background:var(--paper);border:1px solid var(--acc);outline:1px solid var(--acc);outline-offset:-7px;border-radius:0;padding:2.2rem 2.4rem;text-align:center}
+.tagl{font-variant:small-caps;text-transform:none;letter-spacing:.12em;font-size:.95rem;font-weight:400}
+.feat h3{font-style:italic;font-weight:400;font-size:1.65rem;line-height:1.25}.feat .meta{font-style:italic}
+.feat .abs{text-align:left}.feat .abs summary{display:flex;justify-content:center}.feat .abs p{text-align:justify;hyphens:auto;margin-left:auto;margin-right:auto}
+.feat .btns{justify-content:center}
+.btn{border-radius:2px;font-weight:400;font-variant:small-caps;letter-spacing:.06em;font-size:1rem}
+.paper h3{font-weight:600;font-size:1.18rem}.meta{font-style:italic}.abs summary{font-weight:400;font-style:italic}
+.rows li{border-bottom:1px dotted var(--dot)}.rows b{font-weight:600}.when{font-style:italic}
+.refs div{border-radius:0;background:var(--paper)}
+.bar{background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.bar-in{max-width:62rem}
+.bar-name{font-weight:400;font-style:italic;font-size:1.05rem}.bar-nav a{font-variant:small-caps;letter-spacing:.08em;font-size:1rem}
+.bar-cv{border-radius:2px;font-variant:small-caps;letter-spacing:.06em;font-size:.95rem;font-weight:400}
+@media(max-width:40rem){.feat{padding:1.6rem 1.3rem}.sec>h2::before{display:none}}
+
+/* Phone bar and section chips */
+@media(max-width:40rem){.bar-menu summary,.bar-panel li a,.top .nav a{font-variant:small-caps;letter-spacing:.07em;font-size:1rem;border-radius:2px}.bar-panel li a,.bar-dl{border-radius:2px}.bar-dl{font-variant:small-caps;letter-spacing:.07em;font-weight:400}.top .nav ul{justify-content:center}.top .nav a{border-color:var(--acc);color:var(--acc);font-style:italic;font-variant:normal;letter-spacing:.01em}.top{padding-top:2.4rem}.bar-panel{background:var(--bg)}}
+
+/* Palettes. Variables: --bg --fg --muted --line --acc --paper (framed panels) --dot (dotted rules) */
+body[data-palette="ocean"]{--bg:#eef2f6;--fg:#1c2430;--muted:#5d6877;--line:#d3dce6;--acc:#1f4e7a;--paper:#fbfdff;--dot:#b3c0cf}
+body[data-palette="plum"]{--bg:#f4eef5;--fg:#271d2b;--muted:#6c5f70;--line:#ddd0e0;--acc:#6b2a7a;--paper:#fdfaff;--dot:#c4b3c9}
+body[data-palette="ember"]{--bg:#f9efe6;--fg:#2c1f16;--muted:#70604f;--line:#e6d4c1;--acc:#a8481f;--paper:#fffaf4;--dot:#cdb59c}
+body[data-palette="forest"]{--bg:#eff3ea;--fg:#1f2a21;--muted:#5f6c60;--line:#d5dfcc;--acc:#2f6b3f;--paper:#fbfef8;--dot:#b6c4a8}
+body[data-palette="graphite"]{--bg:#f1f1ef;--fg:#222;--muted:#66666a;--line:#dcdcd8;--acc:#3b3f46;--paper:#fdfdfc;--dot:#bdbdb7}
