@@ -1,6 +1,6 @@
 # CVtoGit academic template
 
-This repository is your academic website. It is a Jekyll site that works on GitHub Pages with no build step, and it reads everything from one file: `_data/resume.json`. The site keeps working whether or not CVtoGit is still running.
+This repository is your academic website. It is a Jekyll site that works on GitHub Pages with no build step, and it reads everything from one file: `_data/resume.json`. The site keeps working whether or not CVtoGit is still running. If the CVtoGit editor ever closes, nothing here changes: you keep editing `_data/resume.json` as described below.
 
 ## Edit your site by hand (no CVtoGit needed)
 
