@@ -75,7 +75,7 @@
 {%- for p in r.papers %}
 {%- assign p_title = p.title | strip -%}{%- assign p_stat = p.status | strip -%}{%- assign p_ven = p.venue | strip -%}{%- assign p_year = p.year | strip -%}{%- assign p_abs = p.abstract | strip -%}
 <article class="paper"><h3>{{ p_title | escape }}</h3>
-{%- capture pmeta %}{{ p_stat }}{% if p_ven != "" %}{% if p_stat != "" %} · {% endif %}{{ p_ven }}{% endif %}{% if p_year != "" %}{% if p_stat != "" or p_ven != "" %} {% endif %}({{ p_year }}){% endif %}{% endcapture -%}
+{%- capture pmeta %}{{ p_stat }}{% if p_ven != "" %}{% if p_stat != "" %} · {% endif %}{{ p_ven }}{% endif %}{% if p_year != "" %}{% if p_stat != "" or p_ven != "" %}{{ " " }}{% endif %}({{ p_year }}){% endif %}{% endcapture -%}
 {%- assign pmeta = pmeta | strip -%}
 {%- if pmeta != "" %}<p class="meta">{{ pmeta | escape }}</p>{% endif -%}
 {%- if p.coauthors.size > 0 %}<p class="meta">with {{ p.coauthors | join: ", " | escape }}</p>{% endif -%}
