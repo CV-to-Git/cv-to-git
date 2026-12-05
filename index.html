@@ -35,7 +35,7 @@
 <div class="bar"><div class="bar-in">
 <a class="bar-name" href="#top" title="Back to top">{{ b_name | escape }}</a>
 {%- if ids.size > 0 %}<nav class="bar-nav" aria-label="Sections"><ul>{{ navitems }}</ul></nav>{% endif -%}
-{%- if ids.size > 0 or b_cv != "" %}<details class="bar-menu" hidden><summary>Menu</summary><div class="bar-panel">{% if ids.size > 0 %}<ul>{{ navitems }}</ul>{% endif %}{% if b_cv != "" %}<a class="bar-dl" href="{{ b_cv | escape }}">Download CV</a>{% endif %}</div></details>{% endif -%}
+{%- if ids.size > 0 or b_cv != "" %}<details class="bar-menu" hidden><summary aria-label="Sections"></summary><div class="bar-panel">{% if ids.size > 0 %}<ul>{{ navitems }}</ul>{% endif %}{% if b_cv != "" %}<a class="bar-dl" href="{{ b_cv | escape }}">Download CV</a>{% endif %}</div></details>{% endif -%}
 {%- if b_cv != "" %}<a class="bar-cv" href="{{ b_cv | escape }}">CV</a>{% endif %}
 </div></div>
 <div class="shell" id="top">

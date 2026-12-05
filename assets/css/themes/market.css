@@ -33,7 +33,7 @@ main,footer{max-width:60rem;margin:0 auto;padding-left:1.5rem;padding-right:1.5r
 @media(max-width:46rem){.sec{grid-template-columns:1fr}.feat{padding:1.7rem 1.4rem;border-radius:18px}.photo{width:160px;height:160px}.paper:hover{transform:none}}
 
 /* Phone bar and section chips */
-@media(max-width:40rem){.bar-panel{background:#fff}.bar-menu summary{background:#fff}.top .nav ul{justify-content:center}.top .nav a{background:#fff;color:var(--fg)}.top .nav a:active{color:var(--acc)}.top{padding-top:2.6rem}}
+@media(max-width:40rem){.bar-panel{background:#fff}.top .nav ul{justify-content:center}.top .nav a{background:#fff;color:var(--fg);border-color:var(--line)}.top .nav a:active{color:var(--acc)}.top{padding-top:2.6rem}}
 
 /* Palettes. Variables: --fg --muted --line --acc --tint1/--tint2 (header glow) --glow/--glow2 (shadows) */
 body[data-palette="ocean"]{--fg:#121c2d;--muted:#566478;--line:#e1e8f1;--acc:#1f5fa8;--tint1:#d4e6fb;--tint2:#f3f8fe;--glow:rgba(31,95,168,.4);--glow2:rgba(31,95,168,.35)}
