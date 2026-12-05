@@ -56,6 +56,8 @@ footer{padding:3rem 0;color:var(--muted);font-size:.88rem}
 }
 @keyframes bar-nav-fade{0%{--fl:0px;--fr:3rem}8%{--fl:1.6rem}90%{--fr:3rem}100%{--fl:1.6rem;--fr:0px}}
 @keyframes bar-nav-more{0%,90%{opacity:.75}100%{opacity:0}}
+/* With a mouse there is no swipe, so show a thin scrollbar on the links when they overflow (touch screens keep the clean look). */
+@media(hover:hover) and (pointer:fine){.bar-nav{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,currentColor 40%,transparent) transparent}.bar-nav::-webkit-scrollbar{display:block;height:8px}.bar-nav::-webkit-scrollbar-thumb{background:color-mix(in srgb,currentColor 40%,transparent);border-radius:4px}.bar-nav::-webkit-scrollbar-track{background:transparent}}
 .bar-cv{flex:none;padding:.2rem .85rem;border-radius:99px;background:var(--acc);color:var(--on-acc);font-size:.88rem;font-weight:600;text-decoration:none}.bar-cv:hover{filter:brightness(.92)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
 .top .nav{display:none}
