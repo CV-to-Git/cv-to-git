@@ -23,6 +23,9 @@ footer{grid-column:2;padding:0 3rem 2.5rem}
 html{scroll-padding-top:0}.bar{display:none}
 @media(max-width:60rem){html{scroll-padding-top:3.75rem}.bar{display:block;background:var(--side);color:#fff;border-bottom:1px solid rgba(255,255,255,.15)}.bar-in{max-width:none}.bar-name:before{color:var(--amber)}.bar-nav a:hover{color:var(--amber);opacity:1}.bar-cv{background:var(--amber);color:var(--side2)}}
 
+/* Phone bar and section chips (navy header) */
+@media(max-width:40rem){.top .nav{display:block;margin-top:1.4rem;padding-top:1.2rem}.bar-menu summary{border-color:rgba(255,255,255,.28)}.bar-menu summary::after{border-color:var(--amber)}.bar-panel{background:var(--side);color:#fff;border-bottom-color:rgba(255,255,255,.15)}.bar-panel li a{border-color:rgba(255,255,255,.2)}.bar-panel li a:active{border-color:var(--amber);color:var(--amber)}.bar-dl{background:var(--amber);color:var(--side2)}.top .nav a{border-color:rgba(255,255,255,.26);color:#fff}.top .nav a:active{border-color:var(--amber);color:var(--amber)}}
+
 /* Palettes. Variables: --bg --line --acc --feat (featured panel) --side/--side1/--side2 (column and its gradient) --amber (highlight) */
 body[data-palette="ocean"]{--bg:#eff4f9;--line:#dde6f0;--acc:#1f5fa8;--feat:#eef5fc;--side:#0c2a52;--side1:#14447a;--side2:#0a2547;--amber:#8bd3ff}
 body[data-palette="plum"]{--bg:#f6f1f8;--line:#e6dcea;--acc:#6b2a7a;--feat:#f6effa;--side:#331845;--side1:#4a2160;--side2:#2a1238;--amber:#e9b6f5}

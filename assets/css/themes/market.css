@@ -32,6 +32,9 @@ main,footer{max-width:60rem;margin:0 auto;padding-left:1.5rem;padding-right:1.5r
 .bar-name{color:var(--acc);font-weight:800}.bar-nav a:hover{color:var(--acc)}.bar-cv{box-shadow:0 4px 12px -4px var(--acc)}
 @media(max-width:46rem){.sec{grid-template-columns:1fr}.feat{padding:1.7rem 1.4rem;border-radius:18px}.photo{width:160px;height:160px}.paper:hover{transform:none}}
 
+/* Phone bar and section chips */
+@media(max-width:40rem){.bar-panel{background:#fff}.bar-menu summary{background:#fff}.top .nav ul{justify-content:center}.top .nav a{background:#fff;color:var(--fg)}.top .nav a:active{color:var(--acc)}.top{padding-top:2.6rem}}
+
 /* Palettes. Variables: --fg --muted --line --acc --tint1/--tint2 (header glow) --glow/--glow2 (shadows) */
 body[data-palette="ocean"]{--fg:#121c2d;--muted:#566478;--line:#e1e8f1;--acc:#1f5fa8;--tint1:#d4e6fb;--tint2:#f3f8fe;--glow:rgba(31,95,168,.4);--glow2:rgba(31,95,168,.35)}
 body[data-palette="plum"]{--fg:#1f1424;--muted:#66586c;--line:#ece3f0;--acc:#7a2a8a;--tint1:#ecd8f2;--tint2:#faf5fc;--glow:rgba(122,42,138,.4);--glow2:rgba(122,42,138,.35)}

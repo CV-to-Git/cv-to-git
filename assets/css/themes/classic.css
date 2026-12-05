@@ -22,6 +22,9 @@
 .bar-name{font-weight:700;letter-spacing:-.01em}.bar-nav a{color:var(--muted);font-weight:500}.bar-nav a:hover{color:var(--acc)}
 @media(max-width:48rem){.id{grid-template-columns:1fr;gap:1.5rem}.photo{width:150px;height:150px}.sec{display:block}.sec>h2{position:static;margin-bottom:.9rem;padding-top:0}}
 
+/* Phone bar and section chips */
+@media(max-width:40rem){.bar-menu summary,.bar-panel li a{border-color:var(--line2)}.top .nav a{border-color:var(--line2);color:var(--fg)}.top{padding-top:2.4rem}}
+
 /* Palettes. Variables: --bg --fg --muted --line --line2 (button borders) --fg2 (intro text) --acc */
 body[data-palette="ocean"]{--bg:#fbfcfe;--fg:#111a2b;--muted:#566274;--line:#e2e7ef;--line2:#cdd5e1;--fg2:#2a3446;--acc:#1f5fa8}
 body[data-palette="plum"]{--bg:#fdfbfd;--fg:#1d1420;--muted:#67596b;--line:#ece3ee;--line2:#d9ccdc;--fg2:#382b3c;--acc:#7a2a8a}
