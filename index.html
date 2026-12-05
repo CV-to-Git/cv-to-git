@@ -35,6 +35,7 @@
 <div class="bar"><div class="bar-in">
 <a class="bar-name" href="#top" title="Back to top">{{ b_name | escape }}</a>
 {%- if ids.size > 0 %}<nav class="bar-nav" aria-label="Sections"><ul>{{ navitems }}</ul></nav>{% endif -%}
+{%- if ids.size > 0 or b_cv != "" %}<details class="bar-menu"><summary>Menu</summary><div class="bar-panel">{% if ids.size > 0 %}<ul>{{ navitems }}</ul>{% endif %}{% if b_cv != "" %}<a class="bar-dl" href="{{ b_cv | escape }}">Download CV</a>{% endif %}</div></details>{% endif -%}
 {%- if b_cv != "" %}<a class="bar-cv" href="{{ b_cv | escape }}">CV</a>{% endif %}
 </div></div>
 <div class="shell" id="top">
@@ -108,5 +109,6 @@
 </main>
 <footer>{% unless m.showBadge == false %}Built with <a href="https://cvtogit.com" target="_blank" rel="noopener">CVtoGit</a>{% endunless %}</footer>
 </div>
+<script>(function(){var d=document.querySelector(".bar-menu");if(!d)return;document.addEventListener("click",function(e){if(d.open&&(!d.contains(e.target)||e.target.closest(".bar-panel a")))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})()</script>
 </body>
 </html>
