@@ -32,8 +32,8 @@ h3.sub{text-align:center;font-weight:400;font-variant:small-caps;letter-spacing:
 .bar-cv{border-radius:2px;font-variant:small-caps;letter-spacing:.06em;font-size:.95rem;font-weight:400}
 @media(max-width:40rem){.feat{padding:1.6rem 1.3rem}.sec>h2::before{display:none}}
 
-/* Phone bar and section chips */
-@media(max-width:40rem){.bar-panel li a,.bar-dl{font-variant:small-caps;letter-spacing:.07em;font-size:1.08rem;border-bottom-style:dotted;border-color:var(--dot)}.bar-dl{font-weight:400}.top .nav a{font-variant:small-caps;letter-spacing:.07em;font-size:1rem;border-radius:2px;border-color:var(--acc);color:var(--acc)}.top .nav ul{justify-content:center}.top{padding-top:2.4rem}}
+/* Phone menu */
+@media(max-width:40rem){.bar-panel li a,.bar-dl{font-variant:small-caps;letter-spacing:.07em;font-size:1.08rem;border-bottom-style:dotted;border-color:var(--dot)}.bar-dl{font-weight:400}}
 
 /* Palettes. Variables: --bg --fg --muted --line --acc --paper (framed panels) --dot (dotted rules) */
 body[data-palette="ocean"]{--bg:#eef2f6;--fg:#1c2430;--muted:#5d6877;--line:#d3dce6;--acc:#1f4e7a;--paper:#fbfdff;--dot:#b3c0cf}

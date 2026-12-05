@@ -64,7 +64,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 @supports (animation-timeline:scroll()){.bar-name{opacity:0;visibility:hidden;animation:bar-name linear both;animation-timeline:scroll(root);animation-range:200px 320px}}
 @keyframes bar-name{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 .bar-menu{display:none}
-/* Phones: the sticky bar is one slim row (full name + a Menu button). The menu opens a panel with every section and the CV; the same section links also sit in the header as chips, so all titles are visible without scrolling or swiping (and in display-only previews). */
+/* Phones: the sticky bar is one slim row (full name + a Menu button). The menu opens a panel with every section and the CV. */
 @media(max-width:40rem){
 .bar-in{position:relative;padding:.45rem 1rem;gap:.7rem}
 .bar-name{flex:1;min-width:0;max-width:none;font-size:.97rem}
@@ -83,10 +83,6 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 .bar-panel li:last-child a{border-bottom:0}
 .bar-panel li a:active{color:var(--acc)}
 .bar-dl{border-top:1px solid var(--line);border-bottom:0;color:var(--acc);font-weight:650}
-.top .nav{display:block;margin-top:1.5rem}
-.top .nav ul{flex-direction:row;flex-wrap:wrap;gap:.45rem}
-.top .nav a{display:block;padding:.3rem .8rem;border:1px solid var(--line);border-left-width:1px;border-radius:99px;font-size:.9rem;opacity:1;color:inherit}
-.top .nav a:active{border-color:var(--acc);color:var(--acc)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.bar,.nav,footer{display:none}}
