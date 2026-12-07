@@ -26,6 +26,28 @@ html{scroll-padding-top:0}.bar{display:none}
 /* Phone menu (navy) */
 @media(max-width:40rem){.bar-menu summary::after,.bar-menu summary::before{background:var(--amber)}.bar-menu summary::after{box-shadow:0 -.38rem 0 var(--amber),0 .38rem 0 var(--amber)}.bar-menu[open] summary::after{box-shadow:none}.bar-panel{background:var(--side);color:#fff;border-bottom-color:rgba(255,255,255,.15)}.bar-panel li a,.bar-dl{border-color:rgba(255,255,255,.14)}.bar-panel li a:active{color:var(--amber)}.bar-dl{color:var(--amber)}}
 
+/* Scrollbars: slim, rounded and tinted to the palette instead of the browser's grey bar with arrows. The side column scrolls on its own on wide screens; the page scrollbar matches it. Browsers without ::-webkit-scrollbar (Firefox) get the standard thin bar in the same colours. */
+.top{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--acc) 45%,transparent) transparent}
+@supports selector(::-webkit-scrollbar){
+.top,html{scrollbar-width:auto;scrollbar-color:auto}
+.top::-webkit-scrollbar{width:14px}
+.top::-webkit-scrollbar-track{background:transparent}
+.top::-webkit-scrollbar-button{display:none;width:0;height:0}
+.top::-webkit-scrollbar-thumb{min-height:56px;border:4px solid transparent;border-radius:99px;background:rgba(255,255,255,.2) padding-box;transition:background-color .2s}
+.top:hover::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--amber) 55%,transparent) padding-box}
+.top::-webkit-scrollbar-thumb:hover,.top::-webkit-scrollbar-thumb:active{background:var(--amber) padding-box}
+html::-webkit-scrollbar{width:14px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-button{display:none;width:0;height:0}
+html::-webkit-scrollbar-thumb{min-height:56px;border:4px solid transparent;border-radius:99px;background:color-mix(in srgb,var(--acc) 35%,transparent) padding-box}
+html::-webkit-scrollbar-thumb:hover,html::-webkit-scrollbar-thumb:active{background:var(--acc) padding-box}
+}
+/* Icon links in the side column: a tidy row of round icons instead of a stack of wide buttons. */
+.links-icons .links{flex-direction:row;flex-wrap:wrap;align-items:center}
+.links a.ic{border-color:rgba(255,255,255,.28)}.links a.ic:hover{border-color:var(--amber);color:var(--amber)}
+.links a.cv.ic{border-color:var(--amber)}
+
 /* Palettes. Variables: --bg --line --acc --feat (featured panel) --side/--side1/--side2 (column and its gradient) --amber (highlight) */
 body[data-palette="ocean"]{--bg:#eff4f9;--line:#dde6f0;--acc:#1f5fa8;--feat:#eef5fc;--side:#0c2a52;--side1:#14447a;--side2:#0a2547;--amber:#8bd3ff}
 body[data-palette="plum"]{--bg:#f6f1f8;--line:#e6dcea;--acc:#6b2a7a;--feat:#f6effa;--side:#331845;--side1:#4a2160;--side2:#2a1238;--amber:#e9b6f5}

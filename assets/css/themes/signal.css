@@ -10,6 +10,7 @@ body{--acc-soft:#fff}
 .loc{font-family:var(--mono);font-size:.78rem;opacity:.6;letter-spacing:.03em}
 .bio{color:#c4ccd7;max-width:38rem;font-size:1.02rem}
 .links a{font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;border-radius:3px;border-color:rgba(255,255,255,.26);padding:.32rem .8rem}.links a:hover{border-color:var(--hacc);color:var(--hacc)}
+.links a.ic{border-radius:6px}
 .links a.cv{background:var(--hacc);border-color:var(--hacc);color:var(--on-hacc)}.links a.cv:hover{color:var(--on-hacc)}
 main,footer{max-width:62rem;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}main{counter-reset:sec}
 .sec{counter-increment:sec;padding:2.8rem 0 .4rem}

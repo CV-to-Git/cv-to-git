@@ -16,6 +16,11 @@ a{color:var(--acc)}h1,h2,h3{font-family:var(--hf);line-height:1.15;margin:0;colo
 .links a{display:inline-block;padding:.34rem .95rem;border:1px solid currentColor;border-radius:99px;text-decoration:none;font-size:.92rem;color:inherit;opacity:.92;transition:border-color .15s,color .15s,background .15s}
 .links a:hover{border-color:var(--acc);color:var(--acc);opacity:1}
 .links a.cv{background:var(--acc);border-color:var(--acc);color:var(--on-acc);opacity:1;font-weight:600}.links a.cv:hover{filter:brightness(.92);color:var(--on-acc)}
+/* Icon links (meta.cvtogit.linkStyle = "icons"): the same links as round icon buttons. Each has a text label (aria-label and tooltip). */
+.links a.ic{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;padding:0;border-radius:50%;line-height:1}
+.links a.ic svg{width:1.2rem;height:1.2rem;flex:none;fill:currentColor;pointer-events:none}
+.links a.cv.ic:hover{filter:brightness(.92)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}.nav a{text-decoration:none;color:inherit;font-weight:500;font-size:.95rem;opacity:.8}.nav a:hover{opacity:1;color:var(--acc)}
 main{min-width:0}.sec{padding:2.6rem 0 .2rem;scroll-margin-top:1rem}
 .sec>h2{font-size:1.5rem;letter-spacing:-.01em;margin:0 0 1.1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}

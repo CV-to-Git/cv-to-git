@@ -16,14 +16,16 @@ If the site stops updating after an edit, the file probably has a typo, usually 
 * `basics`: name, label, affiliation, email, location, summary, `image` (photo path), `cvUrl` (link to your CV PDF) and `profiles` (links such as Google Scholar, SSRN, ORCID).
 * `research`: `interests`, one `featured` paper (for example a job market paper) and a list of `papers`, each with title, status, venue, year, coauthors, abstract and links.
 * `education`, `teaching`, `awards`, `talks`, `references`: lists. Copy an existing entry, paste it after a comma and edit it to add another.
+* `extra`: your own sections, for anything your CV has that the lists above do not cover (for example Professional experience, Service or Languages). Each one looks like `{"id": "x1", "title": "Languages", "items": [{"title": "English (native)", "detail": "", "date": ""}]}`: `title` is the section heading, and every item has a main line (`title`), an optional second line (`detail`) and an optional `date`. Give each section an id of the form `x1`, `x2`, ... and add that id to `sectionOrder` to place it on the page.
 * `meta.cvtogit`: settings for the site (below).
 
 ## Settings (`meta.cvtogit`)
 
 * **Design:** set `theme` to `classic`, `ivory`, `sidebar`, `signal` or `market`. The content never changes when you switch.
 * **Sections:** `sectionOrder` sets the order, and `hiddenSections` hides sections (for example `["references"]`).
+* **Link style:** `linkStyle` set to `"icons"` shows your CV, email and profile links as round icons instead of text buttons (hover to see the name). Leave it out for buttons. Icons exist for Google Scholar, SSRN, ORCID, LinkedIn, GitHub, X, ResearchGate, Bluesky, YouTube, Pinterest and Academia.edu; other links get a generic link icon.
 * **Email:** `showEmail` (`true` or `false`) shows or hides your email link.
-* **Palette:** optional. Add `"palette": "ocean"` to `meta.cvtogit` to recolour the whole design. Palettes: `ocean`, `plum`, `ember`, `forest`, `graphite` (Classic has no `forest`). Leave it out for the design's original colours.
+* **Palette:** optional. Add `"palette": "ocean"` to `meta.cvtogit` to recolour the whole design. Palettes: `ocean`, `plum`, `ember`, `forest`, `graphite` (Classic has no `forest`; Ivory still renders `ember` if a site already uses it, but it is no longer offered because it is too close to Ivory's own colour). Leave it out for the design's original colours.
 * **Footer link:** `showBadge` shows or hides the small "Built with CVtoGit" link. It is on by default and we would appreciate you keeping it.
 
 ## Photo and CV file
