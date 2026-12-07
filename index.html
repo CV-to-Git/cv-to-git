@@ -2,7 +2,7 @@
 ---
 {%- comment -%} Missing-field handling: Jekyll's Liquid treats "nil != blank" as TRUE (LiquidJS, used by the preview, does not). So never compare to `blank`; strip each value into a string and compare to "". {%- endcomment -%}
 {%- assign d = site.data.resume -%}{%- assign b = d.basics -%}{%- assign r = d.research -%}{%- assign m = d.meta.cvtogit -%}
-{%- assign b_name = b.name | strip -%}{%- assign b_label = b.label | strip -%}{%- assign b_aff = b.affiliation | strip -%}{%- assign b_loc = b.location | strip -%}{%- assign b_sum = b.summary | strip -%}{%- assign b_img = b.image | strip -%}{%- assign b_cv = b.cvUrl | strip -%}{%- assign b_email = b.email | strip -%}
+{%- assign b_name = b.name | strip -%}{%- assign b_label = b.label | strip -%}{%- assign b_aff = b.affiliation | strip -%}{%- assign b_loc = b.location | strip -%}{%- assign b_sum = b.summary | strip -%}{%- assign b_img = b.image | strip -%}{%- assign b_cv = b.cvUrl | strip -%}{%- assign b_email = b.email | strip -%}{%- assign b_cv_l = b_cv | downcase -%}{%- if b_cv_l contains "javascript:" or b_cv_l contains "data:" or b_cv_l contains "vbscript:" -%}{%- assign b_cv = "" -%}{%- endif -%}
 {%- assign f_title = r.featured.title | strip -%}
 {%- assign theme = m.theme | default: "classic" -%}
 {%- unless theme == "classic" or theme == "ivory" or theme == "sidebar" or theme == "signal" or theme == "market" -%}{%- assign theme = "classic" -%}{%- endunless -%}

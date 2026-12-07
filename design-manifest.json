@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "note": "The files CVtoGit copies from this template into an existing site when it updates the site's design. Only index.html and CSS files under assets/css/ are accepted. Add a new theme's CSS file here and it reaches existing sites; never list _data/resume.json, the photo or _config.yml.",
+  "files": [
+    "index.html",
+    "assets/css/base.css",
+    "assets/css/themes/classic.css",
+    "assets/css/themes/ivory.css",
+    "assets/css/themes/sidebar.css",
+    "assets/css/themes/signal.css",
+    "assets/css/themes/market.css"
+  ]
+}
