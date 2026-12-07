@@ -42,7 +42,7 @@ h3.sub{font-size:.8rem;margin:2rem 0 .1rem;color:var(--muted);text-transform:upp
 .rows b{font-weight:600}.rows small{display:block;color:var(--muted);font-size:.94rem}.when{color:var(--muted);font-size:.94rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 .refs div{border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem}.refs small,.refs a{display:block;font-size:.93rem}.refs small{color:var(--muted)}
-footer{padding:3rem 0;color:var(--muted);font-size:.88rem}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1.5rem;padding:3rem 0;color:var(--muted);font-size:.88rem}
 @media(max-width:44rem){.rows li{grid-template-columns:1fr}.when{text-align:left}.feat{padding:1.2rem}}
 /* Sticky bar: name (back to top), section links, CV. Stays in view while scrolling. */
 .bar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
