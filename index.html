@@ -134,7 +134,7 @@
 {%- endcase -%}
 {%- endfor %}
 </main>
-<footer>{% unless m.showBadge == false %}Built with <a href="https://cvtogit.com" target="_blank" rel="noopener">CVtoGit</a>{% endunless %}</footer>
+<footer>{% if b_name != "" %}<span>© {{ site.time | date: "%Y" }} {{ b_name | escape }} · Updated {{ site.time | date: "%b %Y" }}</span>{% endif %}{% unless m.showBadge == false %}<span>Built with <a href="https://cvtogit.com" target="_blank" rel="noopener">CVtoGit</a></span>{% endunless %}</footer>
 </div>
 <script>(function(){var d=document.querySelector(".bar-menu");if(!d)return;document.addEventListener("click",function(e){if(d.open&&(!d.contains(e.target)||e.target.closest(".bar-panel a")))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})()</script>
 </body>
