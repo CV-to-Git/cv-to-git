@@ -30,6 +30,7 @@ If the site stops updating after an edit, the file probably has a typo, usually 
 
 ## Photo and CV file
 
+* **Language:** optional. Add `"lang": "es"` to `meta.cvtogit` to set the language of the fixed words on your site (section titles, buttons, the footer). Supported: `en` (English, the default), `es`, `pt`, `fr`, `de`, `it`. Your own text is always shown exactly as you wrote it.
 * **Photo:** upload an image to `assets/` (**Add file** > **Upload files**) and set `basics.image` to its path, for example `assets/photo.jpg`. Square or portrait, at least 600 px wide. Leave it empty for no photo.
 * **CV PDF:** upload your PDF to a `files/` folder and set `basics.cvUrl` to `files/cv.pdf` (or your file name). The same works for paper links, for example `files/paper.pdf`.
 
@@ -39,4 +40,4 @@ GitHub Pages supports custom domains. In this repository open **Settings** > **P
 
 ## Other files
 
-`index.html`, `assets/` and `_includes/` hold the page structure and designs. You do not need to touch them. Each design is one small file in `assets/css/themes/`.
+`index.html` and `assets/` hold the page structure and designs. You do not need to touch them. Each design is one small file in `assets/css/themes/`.

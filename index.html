@@ -22,9 +22,20 @@
 {%- endcase -%}
 {%- if has -%}{%- assign shown = shown | append: id | append: "," -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
 {%- assign ids = shown | split: "," -%}
-{%- capture navitems -%}{%- for id in ids -%}{%- if id != "" -%}<li><a href="#{{ id | escape }}">{% case id %}{% when "talks" %}Presentations{% when "awards" %}Awards{% when "research" or "education" or "teaching" or "references" %}{{ id | capitalize }}{% else %}{% assign nl = "Other" %}{% for x in d.extra %}{% if x.id == id %}{% assign nl_t = x.title | strip %}{% if nl_t != "" %}{% assign nl = nl_t %}{% endif %}{% endif %}{% endfor %}{{ nl | escape }}{% endcase %}</a></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- comment -%} Site language (meta.cvtogit.lang): the fixed words of the page (labels, buttons, footer). The CV content itself is shown as written. Unknown value = English. {%- endcomment -%}
+{%- assign lang = m.lang | strip | downcase -%}
+{%- case lang -%}
+{%- when "es" -%}{%- assign LB = "Investigación|Educación|Docencia|Premios|Presentaciones|Referencias|Otros|Intereses de investigación:|Artículo destacado|con|Resumen|Enlace|Otros artículos|Artículos|Descargar CV|Correo electrónico|Retrato de|Actualizado|Creado con|Secciones|Volver arriba" | split: "|" -%}{%- assign MO = "ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic" | split: "|" -%}
+{%- when "pt" -%}{%- assign LB = "Pesquisa|Formação|Docência|Prêmios|Apresentações|Referências|Outros|Interesses de pesquisa:|Artigo em destaque|com|Resumo|Link|Outros artigos|Artigos|Baixar CV|E-mail|Retrato de|Atualizado|Feito com|Seções|Voltar ao topo" | split: "|" -%}{%- assign MO = "jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez" | split: "|" -%}
+{%- when "fr" -%}{%- assign LB = "Recherche|Formation|Enseignement|Prix|Communications|Références|Autres|Domaines de recherche :|Article à la une|avec|Résumé|Lien|Autres articles|Articles|Télécharger le CV|E-mail|Portrait de|Mis à jour|Créé avec|Sections|Haut de page" | split: "|" -%}{%- assign MO = "janv.|févr.|mars|avr.|mai|juin|juil.|août|sept.|oct.|nov.|déc." | split: "|" -%}
+{%- when "de" -%}{%- assign LB = "Forschung|Ausbildung|Lehre|Auszeichnungen|Vorträge|Referenzen|Weitere|Forschungsinteressen:|Hervorgehobener Beitrag|mit|Zusammenfassung|Link|Weitere Beiträge|Beiträge|Lebenslauf herunterladen|E-Mail|Porträt von|Aktualisiert|Erstellt mit|Abschnitte|Nach oben" | split: "|" -%}{%- assign MO = "Jan.|Feb.|März|Apr.|Mai|Juni|Juli|Aug.|Sept.|Okt.|Nov.|Dez." | split: "|" -%}
+{%- when "it" -%}{%- assign LB = "Ricerca|Formazione|Didattica|Premi|Presentazioni|Riferimenti|Altro|Interessi di ricerca:|Articolo in evidenza|con|Abstract|Link|Altri articoli|Articoli|Scarica il CV|E-mail|Ritratto di|Aggiornato|Realizzato con|Sezioni|Torna su" | split: "|" -%}{%- assign MO = "gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic" | split: "|" -%}
+{%- else -%}{%- assign lang = "en" -%}{%- assign LB = "Research|Education|Teaching|Awards|Presentations|References|Other|Research interests:|Featured paper|with|Abstract|Link|Other papers|Papers|Download CV|Email|Portrait of|Updated|Built with|Sections|Back to top" | split: "|" -%}{%- assign MO = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" -%}
+{%- endcase -%}
+{%- assign mi = site.time | date: "%m" | minus: 1 -%}
+{%- capture navitems -%}{%- for id in ids -%}{%- if id != "" -%}<li><a href="#{{ id | escape }}">{% case id %}{% when "talks" %}{{ LB[4] }}{% when "awards" %}{{ LB[3] }}{% when "research" %}{{ LB[0] }}{% when "education" %}{{ LB[1] }}{% when "teaching" %}{{ LB[2] }}{% when "references" %}{{ LB[5] }}{% else %}{% assign nl = LB[6] %}{% for x in d.extra %}{% if x.id == id %}{% assign nl_t = x.title | strip %}{% if nl_t != "" %}{% assign nl = nl_t %}{% endif %}{% endif %}{% endfor %}{{ nl | escape }}{% endcase %}</a></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,87 +65,87 @@
 <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></g></symbol>
 </defs></svg>{% endif %}
 <div class="bar"><div class="bar-in">
-<a class="bar-name" href="#top" title="Back to top">{{ b_name | escape }}</a>
-{%- if ids.size > 0 %}<nav class="bar-nav" aria-label="Sections"><ul>{{ navitems }}</ul></nav>{% endif -%}
-{%- if ids.size > 0 or b_cv != "" %}<details class="bar-menu" hidden><summary aria-label="Sections"></summary><div class="bar-panel">{% if ids.size > 0 %}<ul>{{ navitems }}</ul>{% endif %}{% if b_cv != "" %}<a class="bar-dl" href="{{ b_cv | escape }}">Download CV</a>{% endif %}</div></details>{% endif -%}
+<a class="bar-name" href="#top" title="{{ LB[20] }}">{{ b_name | escape }}</a>
+{%- if ids.size > 0 %}<nav class="bar-nav" aria-label="{{ LB[19] }}"><ul>{{ navitems }}</ul></nav>{% endif -%}
+{%- if ids.size > 0 or b_cv != "" %}<details class="bar-menu" hidden><summary aria-label="{{ LB[19] }}"></summary><div class="bar-panel">{% if ids.size > 0 %}<ul>{{ navitems }}</ul>{% endif %}{% if b_cv != "" %}<a class="bar-dl" href="{{ b_cv | escape }}">{{ LB[14] }}</a>{% endif %}</div></details>{% endif -%}
 {%- if b_cv != "" %}<a class="bar-cv" href="{{ b_cv | escape }}">CV</a>{% endif %}
 </div></div>
 <div class="shell" id="top">
 <div class="top">
 <header class="id{% if b_img == "" %} nophoto{% endif %}">
-{%- if b_img != "" -%}<img class="photo" src="{{ b_img | escape }}" alt="Portrait of {{ b_name | escape }}">{%- endif -%}
+{%- if b_img != "" -%}<img class="photo" src="{{ b_img | escape }}" alt="{{ LB[16] }} {{ b_name | escape }}">{%- endif -%}
 <div class="who">
 <h1>{{ b_name | escape }}</h1>
 {%- if b_label != "" or b_aff != "" %}<p class="role">{{ b_label | escape }}{% if b_label != "" and b_aff != "" %}, {% endif %}{{ b_aff | escape }}</p>{% endif -%}
 {%- if b_loc != "" %}<p class="loc">{{ b_loc | escape }}</p>{% endif -%}
 {%- if b_sum != "" %}<p class="bio">{{ b_sum | escape }}</p>{% endif %}
 <ul class="links">
-{%- if b_cv != "" %}<li>{% if linkstyle == "icons" %}<a class="cv ic" href="{{ b_cv | escape }}" aria-label="Download CV" title="Download CV"><svg aria-hidden="true" focusable="false"><use href="#i-cv"/></svg></a>{% else %}<a class="cv" href="{{ b_cv | escape }}">Download CV</a>{% endif %}</li>{% endif -%}
-{%- if b_email != "" and m.showEmail != false %}<li>{% if linkstyle == "icons" %}<a class="ic" href="mailto:{{ b_email | escape }}" aria-label="Email" title="Email"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>{% else %}<a href="mailto:{{ b_email | escape }}">Email</a>{% endif %}</li>{% endif -%}
+{%- if b_cv != "" %}<li>{% if linkstyle == "icons" %}<a class="cv ic" href="{{ b_cv | escape }}" aria-label="{{ LB[14] }}" title="{{ LB[14] }}"><svg aria-hidden="true" focusable="false"><use href="#i-cv"/></svg></a>{% else %}<a class="cv" href="{{ b_cv | escape }}">{{ LB[14] }}</a>{% endif %}</li>{% endif -%}
+{%- if b_email != "" and m.showEmail != false %}<li>{% if linkstyle == "icons" %}<a class="ic" href="mailto:{{ b_email | escape }}" aria-label="{{ LB[15] }}" title="{{ LB[15] }}"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>{% else %}<a href="mailto:{{ b_email | escape }}">{{ LB[15] }}</a>{% endif %}</li>{% endif -%}
 {%- for p in b.profiles %}{% assign u = p.url | strip | downcase %}{% assign pn = p.network | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}{% if linkstyle == "icons" %}{% assign pn_l = pn | downcase %}{% assign ik = "link" %}{% if pn_l contains "scholar" or u contains "scholar.google" %}{% assign ik = "scholar" %}{% elsif pn_l contains "ssrn" or u contains "ssrn.com" %}{% assign ik = "ssrn" %}{% elsif pn_l contains "orcid" or u contains "orcid.org" %}{% assign ik = "orcid" %}{% elsif pn_l contains "linkedin" or u contains "linkedin.com" %}{% assign ik = "linkedin" %}{% elsif pn_l contains "github" or u contains "github.com" %}{% assign ik = "github" %}{% elsif pn_l == "x" or pn_l contains "twitter" or u contains "twitter.com" or u contains "//x.com" or u contains "//www.x.com" %}{% assign ik = "x" %}{% elsif pn_l contains "researchgate" or u contains "researchgate.net" %}{% assign ik = "researchgate" %}{% elsif pn_l contains "bluesky" or u contains "bsky.app" %}{% assign ik = "bluesky" %}{% elsif pn_l contains "youtube" or u contains "youtube.com" or u contains "youtu.be" %}{% assign ik = "youtube" %}{% elsif pn_l contains "pinterest" or u contains "pinterest." %}{% assign ik = "pinterest" %}{% elsif pn_l contains "academia" or u contains "academia.edu" %}{% assign ik = "academia" %}{% elsif pn_l contains "repec" or pn_l contains "ideas" or pn_l contains "semantic" or pn_l contains "dblp" or pn_l contains "scopus" or pn_l contains "publons" %}{% assign ik = "book" %}{% elsif pn_l contains "website" or pn_l contains "homepage" or pn_l contains "personal" or pn_l contains "blog" or pn_l == "web" or pn_l == "" %}{% assign ik = "globe" %}{% endif %}<li><a class="ic" href="{{ p.url | strip | escape }}" aria-label="{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}" title="{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}"><svg aria-hidden="true" focusable="false"><use href="#i-{{ ik }}"/></svg></a></li>{% else %}<li><a href="{{ p.url | strip | escape }}">{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}</a></li>{% endif %}{% endunless %}{% endfor -%}
 </ul>
 </div>
 </header>
 {%- if ids.size > 0 %}
-<nav class="nav" aria-label="Sections"><ul>{{ navitems }}</ul></nav>
+<nav class="nav" aria-label="{{ LB[19] }}"><ul>{{ navitems }}</ul></nav>
 {%- endif %}
 </div>
 <main>
 {%- for id in ids -%}
 {%- case id -%}
 {%- when "research" %}
-<section class="sec" id="research"><h2>Research</h2>
-{%- if r.interests.size > 0 %}<p class="fields"><b>Research interests:</b> {{ r.interests | join: ", " | escape }}</p>{% endif -%}
+<section class="sec" id="research"><h2>{{ LB[0] }}</h2>
+{%- if r.interests.size > 0 %}<p class="fields"><b>{{ LB[7] }}</b> {{ r.interests | join: ", " | escape }}</p>{% endif -%}
 {%- if f_title != "" -%}{%- assign f = r.featured %}{%- assign f_abs = f.abstract | strip -%}{%- assign f_lab = f.label | strip -%}
-<article class="feat"><p class="tagl">{% if f_lab != "" %}{{ f_lab | escape }}{% else %}Featured paper{% endif %}</p><h3>{{ f_title | escape }}</h3>
-{%- if f.coauthors.size > 0 %}<p class="meta">with {{ f.coauthors | join: ", " | escape }}</p>{% endif -%}
-{%- if f_abs != "" %}<details class="abs" open><summary>Abstract</summary><p>{{ f_abs | escape | newline_to_br }}</p></details>{% endif -%}
-{%- if f.links.size > 0 %}<p class="btns">{% for l in f.links %}{% assign u = l.url | strip | downcase %}{% assign ll = l.label | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}Link{% endif %}</a>{% endunless %}{% endfor %}</p>{% endif -%}
+<article class="feat"><p class="tagl">{% if f_lab != "" %}{{ f_lab | escape }}{% else %}{{ LB[8] }}{% endif %}</p><h3>{{ f_title | escape }}</h3>
+{%- if f.coauthors.size > 0 %}<p class="meta">{{ LB[9] }} {{ f.coauthors | join: ", " | escape }}</p>{% endif -%}
+{%- if f_abs != "" %}<details class="abs" open><summary>{{ LB[10] }}</summary><p>{{ f_abs | escape | newline_to_br }}</p></details>{% endif -%}
+{%- if f.links.size > 0 %}<p class="btns">{% for l in f.links %}{% assign u = l.url | strip | downcase %}{% assign ll = l.label | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}{{ LB[11] }}{% endif %}</a>{% endunless %}{% endfor %}</p>{% endif -%}
 </article>
 {%- endif -%}
-{%- if r.papers.size > 0 %}{% if f_title != "" %}<h3 class="sub">Other papers</h3>{% else %}<h3 class="sub">Papers</h3>{% endif -%}
+{%- if r.papers.size > 0 %}{% if f_title != "" %}<h3 class="sub">{{ LB[12] }}</h3>{% else %}<h3 class="sub">{{ LB[13] }}</h3>{% endif -%}
 {%- for p in r.papers %}
 {%- assign p_title = p.title | strip -%}{%- assign p_stat = p.status | strip -%}{%- assign p_ven = p.venue | strip -%}{%- assign p_year = p.year | strip -%}{%- assign p_abs = p.abstract | strip -%}
 <article class="paper"><h3>{{ p_title | escape }}</h3>
 {%- capture pmeta %}{{ p_stat }}{% if p_ven != "" %}{% if p_stat != "" %} · {% endif %}{{ p_ven }}{% endif %}{% if p_year != "" %}{% if p_stat != "" or p_ven != "" %}{{ " " }}{% endif %}({{ p_year }}){% endif %}{% endcapture -%}
 {%- assign pmeta = pmeta | strip -%}
 {%- if pmeta != "" %}<p class="meta">{{ pmeta | escape }}</p>{% endif -%}
-{%- if p.coauthors.size > 0 %}<p class="meta">with {{ p.coauthors | join: ", " | escape }}</p>{% endif -%}
-{%- if p_abs != "" %}<details class="abs"><summary>Abstract</summary><p>{{ p_abs | escape | newline_to_br }}</p></details>{% endif -%}
-{%- if p.links.size > 0 %}<p class="btns">{% for l in p.links %}{% assign u = l.url | strip | downcase %}{% assign ll = l.label | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}Link{% endif %}</a>{% endunless %}{% endfor %}</p>{% endif -%}
+{%- if p.coauthors.size > 0 %}<p class="meta">{{ LB[9] }} {{ p.coauthors | join: ", " | escape }}</p>{% endif -%}
+{%- if p_abs != "" %}<details class="abs"><summary>{{ LB[10] }}</summary><p>{{ p_abs | escape | newline_to_br }}</p></details>{% endif -%}
+{%- if p.links.size > 0 %}<p class="btns">{% for l in p.links %}{% assign u = l.url | strip | downcase %}{% assign ll = l.label | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}{{ LB[11] }}{% endif %}</a>{% endunless %}{% endfor %}</p>{% endif -%}
 </article>
 {%- endfor -%}{%- endif %}
 </section>
 {%- when "education" %}
-<section class="sec" id="education"><h2>Education</h2><ul class="rows">
+<section class="sec" id="education"><h2>{{ LB[1] }}</h2><ul class="rows">
 {%- for e in d.education %}{% assign e_st = e.studyType | strip %}{% assign e_ar = e.area | strip %}{% assign e_dt = e.endDate | strip %}{% capture deg %}{{ e_st }}{% if e_ar != "" %}{% if e_st != "" %}, {% endif %}{{ e_ar }}{% endif %}{% endcapture %}<li><span><b>{{ e.institution | strip | escape }}</b>{% if deg != "" %}<small>{{ deg | escape }}</small>{% endif %}</span>{% if e_dt != "" %}<span class="when">{{ e_dt | escape }}</span>{% endif %}</li>{% endfor -%}
 </ul></section>
 {%- when "teaching" %}
-<section class="sec" id="teaching"><h2>Teaching</h2><ul class="rows">
+<section class="sec" id="teaching"><h2>{{ LB[2] }}</h2><ul class="rows">
 {%- for t in d.teaching %}{% assign t_ro = t.role | strip %}{% assign t_in = t.institution | strip %}{% assign t_tm = t.term | strip %}{% capture rl %}{{ t_ro }}{% if t_in != "" %}{% if t_ro != "" %}, {% endif %}{{ t_in }}{% endif %}{% endcapture %}<li><span><b>{{ t.course | strip | escape }}</b>{% if rl != "" %}<small>{{ rl | escape }}</small>{% endif %}</span>{% if t_tm != "" %}<span class="when">{{ t_tm | escape }}</span>{% endif %}</li>{% endfor -%}
 </ul></section>
 {%- when "awards" %}
-<section class="sec" id="awards"><h2>Awards</h2><ul class="rows">
+<section class="sec" id="awards"><h2>{{ LB[3] }}</h2><ul class="rows">
 {%- for a in d.awards %}{% assign a_aw = a.awarder | strip %}{% assign a_dt = a.date | strip %}<li><span><b>{{ a.title | strip | escape }}</b>{% if a_aw != "" %}<small>{{ a_aw | escape }}</small>{% endif %}</span>{% if a_dt != "" %}<span class="when">{{ a_dt | escape }}</span>{% endif %}</li>{% endfor -%}
 </ul></section>
 {%- when "talks" %}
-<section class="sec" id="talks"><h2>Presentations</h2><ul class="rows">
+<section class="sec" id="talks"><h2>{{ LB[4] }}</h2><ul class="rows">
 {%- for t in d.talks %}{% assign t_dt = t.date | strip %}<li><span>{{ t.event | strip | escape }}</span>{% if t_dt != "" %}<span class="when">{{ t_dt | escape }}</span>{% endif %}</li>{% endfor -%}
 </ul></section>
 {%- when "references" %}
-<section class="sec" id="references"><h2>References</h2><div class="refs">
+<section class="sec" id="references"><h2>{{ LB[5] }}</h2><div class="refs">
 {%- for x in d.references %}{% assign x_ti = x.title | strip %}{% assign x_in = x.institution | strip %}{% assign x_em = x.email | strip %}{% capture x_sub %}{{ x_ti }}{% if x_in != "" %}{% if x_ti != "" %}, {% endif %}{{ x_in }}{% endif %}{% endcapture %}<div><b>{{ x.name | strip | escape }}</b>{% if x_sub != "" %}<small>{{ x_sub | escape }}</small>{% endif %}{% if x_em != "" %}<a href="mailto:{{ x_em | escape }}">{{ x_em | escape }}</a>{% endif %}</div>{% endfor -%}
 </div></section>
 {%- else %}
 {%- for x in d.extra %}{%- if x.id == id %}{%- assign x_t = x.title | strip -%}
-<section class="sec" id="{{ id | escape }}"><h2>{% if x_t != "" %}{{ x_t | escape }}{% else %}Other{% endif %}</h2><ul class="rows">
+<section class="sec" id="{{ id | escape }}"><h2>{% if x_t != "" %}{{ x_t | escape }}{% else %}{{ LB[6] }}{% endif %}</h2><ul class="rows">
 {%- for it in x.items %}{% assign i_t = it.title | strip %}{% assign i_d = it.detail | strip %}{% assign i_dt = it.date | strip %}{% if i_t != "" %}<li><span><b>{{ i_t | escape }}</b>{% if i_d != "" %}<small>{{ i_d | escape }}</small>{% endif %}</span>{% if i_dt != "" %}<span class="when">{{ i_dt | escape }}</span>{% endif %}</li>{% endif %}{% endfor -%}
 </ul></section>
 {%- endif %}{%- endfor %}
 {%- endcase -%}
 {%- endfor %}
 </main>
-<footer>{% if b_name != "" %}<span>© {{ site.time | date: "%Y" }} {{ b_name | escape }} · Updated {{ site.time | date: "%b %Y" }}</span>{% endif %}{% unless m.showBadge == false %}<span>Built with <a href="https://cvtogit.com" target="_blank" rel="noopener">CVtoGit</a></span>{% endunless %}</footer>
+<footer>{% if b_name != "" %}<span>© {{ site.time | date: "%Y" }} {{ b_name | escape }} · {{ LB[17] }} {{ MO[mi] }} {{ site.time | date: "%Y" }}</span>{% endif %}{% unless m.showBadge == false %}<span>{{ LB[18] }} <a href="https://cvtogit.com" target="_blank" rel="noopener">CVtoGit</a></span>{% endunless %}</footer>
 </div>
 <script>(function(){var d=document.querySelector(".bar-menu");if(!d)return;document.addEventListener("click",function(e){if(d.open&&(!d.contains(e.target)||e.target.closest(".bar-panel a")))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})()</script>
 </body>
