@@ -26,6 +26,8 @@ If the site stops updating after an edit, the file probably has a typo, usually 
 * **Link style:** `linkStyle` set to `"icons"` shows your CV, email and profile links as round icons instead of text buttons (hover to see the name). Leave it out for buttons. Icons exist for Google Scholar, SSRN, ORCID, LinkedIn, GitHub, X, ResearchGate, Bluesky, YouTube, Pinterest and Academia.edu; other links get a generic link icon.
 * **Email:** `showEmail` (`true` or `false`) shows or hides your email link.
 * **Palette:** optional. Add `"palette": "ocean"` to `meta.cvtogit` to recolour the whole design. Palettes: `ocean`, `plum`, `ember`, `forest`, `graphite` (Classic has no `forest`; Ivory still renders `ember` if a site already uses it, but it is no longer offered because it is too close to Ivory's own colour). Leave it out for the design's original colours.
+* **Links:** every link in your data (CV, profiles, paper links) is shown only if it starts with `http://`, `https://` or `mailto:`, or is a plain path inside your site such as `files/cv.pdf`. Anything else (for example `tel:` or `javascript:`) is left out of the page.
+* **Sharing, search and print:** the page carries the tags that give a link preview (name, title, photo) when shared, and basic structured data for search engines. The photo is used in the preview only if it is a jpg, png, webp or gif file. Printing the page (Ctrl+P) gives a plain black-on-white CV with the abstracts open and the web addresses written out after the links. A "Skip to content" link appears for keyboard users.
 * **Footer link:** `showBadge` shows or hides the small "Built with CVtoGit" link. It is on by default and we would appreciate you keeping it.
 
 ## Photo and CV file
