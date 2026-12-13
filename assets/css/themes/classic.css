@@ -23,7 +23,7 @@
 @media(max-width:48rem){.id{grid-template-columns:1fr;gap:1.5rem}.photo{width:150px;height:150px}.sec{display:block}.sec>h2{position:static;margin-bottom:.9rem;padding-top:0}}
 
 /* Phone menu */
-@media(max-width:40rem){.bar-panel li a,.bar-dl{border-color:var(--line)}}
+.bar-panel li a,.bar-dl{border-color:var(--line)}
 
 /* Palettes. Variables: --bg --fg --muted --line --line2 (button borders) --fg2 (intro text) --acc */
 body[data-palette="ocean"]{--bg:#fbfcfe;--fg:#111a2b;--muted:#566274;--line:#e2e7ef;--line2:#cdd5e1;--fg2:#2a3446;--acc:#1f5fa8}

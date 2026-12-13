@@ -37,7 +37,7 @@ h3.sub{text-align:center;font-weight:400;font-variant:small-caps;letter-spacing:
 .links a.cv.ic{border-color:var(--acc);background:var(--acc);color:var(--on-acc);border-radius:50%;padding:0}.links a.cv.ic:hover{color:var(--on-acc)}
 
 /* Phone menu */
-@media(max-width:40rem){.bar-panel li a,.bar-dl{font-variant:small-caps;letter-spacing:.07em;font-size:1.08rem;border-bottom-style:dotted;border-color:var(--dot)}.bar-dl{font-weight:400}}
+.bar-panel li a,.bar-dl{font-variant:small-caps;letter-spacing:.07em;font-size:1.08rem;border-bottom-style:dotted;border-color:var(--dot)}.bar-dl{font-weight:400}
 
 /* Palettes. Variables: --bg --fg --muted --line --acc --paper (framed panels) --dot (dotted rules) */
 body[data-palette="ocean"]{--bg:#eef2f6;--fg:#1c2430;--muted:#5d6877;--line:#d3dce6;--acc:#1f4e7a;--paper:#fbfdff;--dot:#b3c0cf}

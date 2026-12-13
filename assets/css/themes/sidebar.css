@@ -24,7 +24,7 @@ html{scroll-padding-top:0}.bar{display:none}
 @media(max-width:60rem){html{scroll-padding-top:3.75rem}.bar{display:block;background:var(--side);color:#fff;border-bottom:1px solid rgba(255,255,255,.15)}.bar-in{max-width:none}.bar-name:before{color:var(--amber)}.bar-nav a:hover{color:var(--amber);opacity:1}.bar-cv{background:var(--amber);color:var(--side2)}}
 
 /* Phone menu (navy) */
-@media(max-width:40rem){.bar-menu summary::after,.bar-menu summary::before{background:var(--amber)}.bar-menu summary::after{box-shadow:0 -.38rem 0 var(--amber),0 .38rem 0 var(--amber)}.bar-menu[open] summary::after{box-shadow:none}.bar-panel{background:var(--side);color:#fff;border-bottom-color:rgba(255,255,255,.15)}.bar-panel li a,.bar-dl{border-color:rgba(255,255,255,.14)}.bar-panel li a:active{color:var(--amber)}.bar-dl{color:var(--amber)}}
+.bar-menu summary::after,.bar-menu summary::before{background:var(--amber)}.bar-menu summary::after{box-shadow:0 -.38rem 0 var(--amber),0 .38rem 0 var(--amber)}.bar-menu[open] summary::after{box-shadow:none}.bar-panel{background:var(--side);color:#fff;border-bottom-color:rgba(255,255,255,.15)}.bar-panel li a,.bar-dl{border-color:rgba(255,255,255,.14)}.bar-panel li a:active{color:var(--amber)}.bar-dl{color:var(--amber)}
 
 /* Scrollbars: slim, rounded and tinted to the palette instead of the browser's grey bar with arrows. The side column scrolls on its own on wide screens; the page scrollbar matches it. Browsers without ::-webkit-scrollbar (Firefox) get the standard thin bar in the same colours. */
 .top{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}

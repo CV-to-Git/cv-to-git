@@ -58,8 +58,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1.5r
 @supports (animation-timeline:scroll()){
 .bar-in{timeline-scope:--bar-nav}
 .bar-nav{scroll-timeline:--bar-nav inline;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);animation:bar-nav-fade linear both;animation-timeline:--bar-nav}
+.bar-menu{animation:bar-menu-on linear both;animation-timeline:--bar-nav}
 }
-@keyframes bar-nav-fade{0%{--fl:0px;--fr:3rem}8%{--fl:1.6rem}90%{--fr:3rem}100%{--fl:1.6rem;--fr:0px}}
+@keyframes bar-nav-fade{0%{--fl:0px;--fr:3rem;visibility:hidden}8%{--fl:1.6rem}90%{--fr:3rem}100%{--fl:1.6rem;--fr:0px;visibility:hidden}}
+@keyframes bar-menu-on{from,to{visibility:visible;width:2.4rem;height:2.4rem;margin-left:0;overflow:visible}}
 /* With a mouse there is no swipe, so show a thin scrollbar on the links when they overflow (touch screens keep the clean look). */
 @media(hover:hover) and (pointer:fine){.bar-nav{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,currentColor 40%,transparent) transparent}.bar-nav::-webkit-scrollbar{display:block;height:8px}.bar-nav::-webkit-scrollbar-thumb{background:color-mix(in srgb,currentColor 40%,transparent);border-radius:4px}.bar-nav::-webkit-scrollbar-track{background:transparent}}
 .bar-cv{flex:none;padding:.2rem .85rem;border-radius:99px;background:var(--acc);color:var(--on-acc);font-size:.88rem;font-weight:600;text-decoration:none}.bar-cv:hover{filter:brightness(.92)}
@@ -70,11 +72,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 @keyframes bar-name{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 .bar-menu{display:none}
 /* Phones: the sticky bar is one slim row (full name + a Menu button). The menu opens a panel with every section and the CV. */
-@media(max-width:40rem){
-.bar-in{position:relative;padding:.45rem 1rem;gap:.7rem}
-.bar-name{flex:1;min-width:0;max-width:none;font-size:.97rem}
-.bar-nav,.bar-cv{display:none}
-.bar-menu{display:block;flex:none;margin-left:auto}
+/* The menu button and its panel. Phones always use them (below); on wider screens they appear only when the section links do not fit (see the scroll-timeline block above), so no link is ever cut off. */
+.bar-in{position:relative}
+.bar-menu{display:block;flex:none;width:0;height:0;overflow:hidden;margin-left:-1.2rem;visibility:hidden}
 .bar-menu summary{list-style:none;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:10px;color:inherit;-webkit-tap-highlight-color:transparent}
 .bar-menu summary::-webkit-details-marker{display:none}
 .bar-menu summary::after,.bar-menu summary::before{content:"";width:1.15rem;height:2px;border-radius:2px;background:currentColor;transition:transform .15s,box-shadow .15s}
@@ -88,6 +88,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offse
 .bar-panel li:last-child a{border-bottom:0}
 .bar-panel li a:active{color:var(--acc)}
 .bar-dl{border-top:1px solid var(--line);border-bottom:0;color:var(--acc);font-weight:650}
+@media(min-width:40.01rem){.bar-panel{left:auto;right:0;width:min(22rem,100%);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}.bar-dl{display:none}}
+@media(max-width:40rem){
+.bar-in{padding:.45rem 1rem;gap:.7rem}
+.bar-name{flex:1;min-width:0;max-width:none;font-size:.97rem}
+.bar-nav,.bar-cv{display:none}
+.bar-menu{visibility:visible;width:auto;height:auto;overflow:visible;margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* UX-9: skip link (first thing a keyboard user reaches; visible only while focused) and the main landmark target. */
