@@ -2,7 +2,7 @@
 ---
 {%- comment -%} Missing-field handling: Jekyll's Liquid treats "nil != blank" as TRUE (LiquidJS, used by the preview, does not). So never compare to `blank`; strip each value into a string and compare to "". {%- endcomment -%}
 {%- assign d = site.data.resume -%}{%- assign b = d.basics -%}{%- assign r = d.research -%}{%- assign m = d.meta.cvtogit -%}
-{%- assign b_name = b.name | strip -%}{%- assign b_label = b.label | strip -%}{%- assign b_aff = b.affiliation | strip -%}{%- assign b_loc = b.location | strip -%}{%- assign b_sum = b.summary | strip -%}{%- assign b_img = b.image | strip -%}{%- assign b_cv = b.cvUrl | strip -%}{%- assign b_email = b.email | strip -%}{%- assign b_cv_l = b_cv | downcase -%}{%- if b_cv_l contains "javascript:" or b_cv_l contains "data:" or b_cv_l contains "vbscript:" -%}{%- assign b_cv = "" -%}{%- endif -%}
+{%- assign b_name = b.name | strip -%}{%- assign b_label = b.label | strip -%}{%- assign b_aff = b.affiliation | strip -%}{%- assign b_loc = b.location | strip -%}{%- assign b_sum = b.summary | strip -%}{%- assign b_img = b.image | strip -%}{%- assign b_cv = b.cvUrl | strip -%}{%- assign b_email = b.email | strip -%}{%- comment -%} SEC-7: a link is shown only if it is http, https, mailto or a relative path (no scheme, such as files/cv.pdf). Anything else (javascript:, data:, vbscript:, or a scheme hidden with tabs or odd spelling) is dropped. Same rule as the CVtoGit editor. {%- endcomment -%}{%- assign uo = b_cv | strip -%}{%- assign u = uo | downcase -%}{%- assign s7 = u | slice: 0, 7 -%}{%- assign s8 = u | slice: 0, 8 -%}{%- assign pre = u | split: "/" | first | split: "?" | first | split: "#" | first -%}{%- assign b_cv_ok = false -%}{%- if uo != "" -%}{%- if s8 == "https://" or s7 == "http://" or s7 == "mailto:" -%}{%- assign b_cv_ok = true -%}{%- elsif pre contains ":" -%}{%- else -%}{%- assign b_cv_ok = true -%}{%- endif -%}{%- endif -%}{%- unless b_cv_ok -%}{%- assign b_cv = "" -%}{%- endunless -%}
 {%- assign f_title = r.featured.title | strip -%}
 {%- assign theme = m.theme | default: "classic" -%}
 {%- unless theme == "classic" or theme == "ivory" or theme == "sidebar" or theme == "signal" or theme == "market" -%}{%- assign theme = "classic" -%}{%- endunless -%}
@@ -25,13 +25,26 @@
 {%- comment -%} Site language (meta.cvtogit.lang): the fixed words of the page (labels, buttons, footer). The CV content itself is shown as written. Unknown value = English. {%- endcomment -%}
 {%- assign lang = m.lang | strip | downcase -%}
 {%- case lang -%}
-{%- when "es" -%}{%- assign LB = "Investigación|Educación|Docencia|Premios|Presentaciones|Referencias|Otros|Intereses de investigación:|Artículo destacado|con|Resumen|Enlace|Otros artículos|Artículos|Descargar CV|Correo electrónico|Retrato de|Actualizado|Creado con|Secciones|Volver arriba" | split: "|" -%}{%- assign MO = "ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic" | split: "|" -%}
-{%- when "pt" -%}{%- assign LB = "Pesquisa|Formação|Docência|Prêmios|Apresentações|Referências|Outros|Interesses de pesquisa:|Artigo em destaque|com|Resumo|Link|Outros artigos|Artigos|Baixar CV|E-mail|Retrato de|Atualizado|Feito com|Seções|Voltar ao topo" | split: "|" -%}{%- assign MO = "jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez" | split: "|" -%}
-{%- when "fr" -%}{%- assign LB = "Recherche|Formation|Enseignement|Prix|Communications|Références|Autres|Domaines de recherche :|Article à la une|avec|Résumé|Lien|Autres articles|Articles|Télécharger le CV|E-mail|Portrait de|Mis à jour|Créé avec|Sections|Haut de page" | split: "|" -%}{%- assign MO = "janv.|févr.|mars|avr.|mai|juin|juil.|août|sept.|oct.|nov.|déc." | split: "|" -%}
-{%- when "de" -%}{%- assign LB = "Forschung|Ausbildung|Lehre|Auszeichnungen|Vorträge|Referenzen|Weitere|Forschungsinteressen:|Hervorgehobener Beitrag|mit|Zusammenfassung|Link|Weitere Beiträge|Beiträge|Lebenslauf herunterladen|E-Mail|Porträt von|Aktualisiert|Erstellt mit|Abschnitte|Nach oben" | split: "|" -%}{%- assign MO = "Jan.|Feb.|März|Apr.|Mai|Juni|Juli|Aug.|Sept.|Okt.|Nov.|Dez." | split: "|" -%}
-{%- when "it" -%}{%- assign LB = "Ricerca|Formazione|Didattica|Premi|Presentazioni|Riferimenti|Altro|Interessi di ricerca:|Articolo in evidenza|con|Abstract|Link|Altri articoli|Articoli|Scarica il CV|E-mail|Ritratto di|Aggiornato|Realizzato con|Sezioni|Torna su" | split: "|" -%}{%- assign MO = "gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic" | split: "|" -%}
-{%- else -%}{%- assign lang = "en" -%}{%- assign LB = "Research|Education|Teaching|Awards|Presentations|References|Other|Research interests:|Featured paper|with|Abstract|Link|Other papers|Papers|Download CV|Email|Portrait of|Updated|Built with|Sections|Back to top" | split: "|" -%}{%- assign MO = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" -%}
+{%- when "es" -%}{%- assign LB = "Investigación|Educación|Docencia|Premios|Presentaciones|Referencias|Otros|Intereses de investigación:|Artículo destacado|con|Resumen|Enlace|Otros artículos|Artículos|Descargar CV|Correo electrónico|Retrato de|Actualizado|Creado con|Secciones|Volver arriba|Saltar al contenido" | split: "|" -%}{%- assign MO = "ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic" | split: "|" -%}
+{%- when "pt" -%}{%- assign LB = "Pesquisa|Formação|Docência|Prêmios|Apresentações|Referências|Outros|Interesses de pesquisa:|Artigo em destaque|com|Resumo|Link|Outros artigos|Artigos|Baixar CV|E-mail|Retrato de|Atualizado|Feito com|Seções|Voltar ao topo|Ir para o conteúdo" | split: "|" -%}{%- assign MO = "jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez" | split: "|" -%}
+{%- when "fr" -%}{%- assign LB = "Recherche|Formation|Enseignement|Prix|Communications|Références|Autres|Domaines de recherche :|Article à la une|avec|Résumé|Lien|Autres articles|Articles|Télécharger le CV|E-mail|Portrait de|Mis à jour|Créé avec|Sections|Haut de page|Aller au contenu" | split: "|" -%}{%- assign MO = "janv.|févr.|mars|avr.|mai|juin|juil.|août|sept.|oct.|nov.|déc." | split: "|" -%}
+{%- when "de" -%}{%- assign LB = "Forschung|Ausbildung|Lehre|Auszeichnungen|Vorträge|Referenzen|Weitere|Forschungsinteressen:|Hervorgehobener Beitrag|mit|Zusammenfassung|Link|Weitere Beiträge|Beiträge|Lebenslauf herunterladen|E-Mail|Porträt von|Aktualisiert|Erstellt mit|Abschnitte|Nach oben|Zum Inhalt springen" | split: "|" -%}{%- assign MO = "Jan.|Feb.|März|Apr.|Mai|Juni|Juli|Aug.|Sept.|Okt.|Nov.|Dez." | split: "|" -%}
+{%- when "it" -%}{%- assign LB = "Ricerca|Formazione|Didattica|Premi|Presentazioni|Riferimenti|Altro|Interessi di ricerca:|Articolo in evidenza|con|Abstract|Link|Altri articoli|Articoli|Scarica il CV|E-mail|Ritratto di|Aggiornato|Realizzato con|Sezioni|Torna su|Vai al contenuto" | split: "|" -%}{%- assign MO = "gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic" | split: "|" -%}
+{%- else -%}{%- assign lang = "en" -%}{%- assign LB = "Research|Education|Teaching|Awards|Presentations|References|Other|Research interests:|Featured paper|with|Abstract|Link|Other papers|Papers|Download CV|Email|Portrait of|Updated|Built with|Sections|Back to top|Skip to content" | split: "|" -%}{%- assign MO = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" -%}
 {%- endcase -%}
+{%- comment -%} UX-9: the site language also sets og:locale. {%- endcomment -%}
+{%- case lang -%}{%- when "es" -%}{%- assign og_loc = "es_ES" -%}{%- when "pt" -%}{%- assign og_loc = "pt_BR" -%}{%- when "fr" -%}{%- assign og_loc = "fr_FR" -%}{%- when "de" -%}{%- assign og_loc = "de_DE" -%}{%- when "it" -%}{%- assign og_loc = "it_IT" -%}{%- else -%}{%- assign og_loc = "en_US" -%}{%- endcase -%}
+{%- comment -%} UX-9: page title, description, the site's own address and a share image. site.url is set by GitHub Pages in production (and is empty in the editor preview); without it the canonical link and the image are simply left out. The photo is used as share image only if it is a jpg, png, webp or gif (SVG is not accepted by social networks). {%- endcomment -%}
+{%- capture pg_title -%}{{ b_name }}{% if b_label != "" %} · {{ b_label }}{% endif %}{%- endcapture -%}
+{%- assign desc = b_sum -%}{%- if desc == "" -%}{%- capture desc -%}{{ b_label }}{% if b_label != "" and b_aff != "" %}, {% endif %}{{ b_aff }}{%- endcapture -%}{%- endif -%}
+{%- assign desc = desc | normalize_whitespace | strip | truncate: 160 -%}
+{%- assign su = site.url | strip -%}{%- assign su4 = su | slice: 0, 4 -%}{%- assign base = "" -%}{%- if su4 == "http" -%}{%- assign base = su | append: site.baseurl | strip -%}{%- endif -%}
+{%- assign og_img = "" -%}{%- assign ig = b_img | downcase -%}{%- assign ig_pre = ig | split: "/" | first | split: "?" | first | split: "#" | first -%}{%- assign ig_ext = ig | split: "#" | first | split: "?" | first | split: "." | last -%}
+{%- if ig_ext == "jpg" or ig_ext == "jpeg" or ig_ext == "png" or ig_ext == "webp" or ig_ext == "gif" -%}
+{%- assign ig8 = ig | slice: 0, 8 -%}{%- assign ig7 = ig | slice: 0, 7 -%}{%- assign ig1 = ig | slice: 0, 1 -%}
+{%- if ig8 == "https://" or ig7 == "http://" -%}{%- assign og_img = b_img -%}
+{%- elsif base != "" -%}{%- if ig_pre contains ":" -%}{%- elsif ig1 == "/" -%}{%- assign og_img = su | append: b_img -%}{%- else -%}{%- assign og_img = base | append: "/" | append: b_img -%}{%- endif -%}
+{%- endif -%}{%- endif -%}
 {%- assign mi = site.time | date: "%m" | minus: 1 -%}
 {%- capture navitems -%}{%- for id in ids -%}{%- if id != "" -%}<li><a href="#{{ id | escape }}">{% case id %}{% when "talks" %}{{ LB[4] }}{% when "awards" %}{{ LB[3] }}{% when "research" %}{{ LB[0] }}{% when "education" %}{{ LB[1] }}{% when "teaching" %}{{ LB[2] }}{% when "references" %}{{ LB[5] }}{% else %}{% assign nl = LB[6] %}{% for x in d.extra %}{% if x.id == id %}{% assign nl_t = x.title | strip %}{% if nl_t != "" %}{% assign nl = nl_t %}{% endif %}{% endif %}{% endfor %}{{ nl | escape }}{% endcase %}</a></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
 <!DOCTYPE html>
@@ -39,12 +52,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ b_name | escape }}{% if b_label != "" %} · {{ b_label | escape }}{% endif %}</title>
-<meta name="description" content="{{ b_sum | truncate: 160 | escape }}">
+<title>{{ pg_title | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+{%- if base != "" %}
+<link rel="canonical" href="{{ base | escape }}/">
+<meta property="og:url" content="{{ base | escape }}/">
+{%- endif %}
+<meta property="og:type" content="website">
+{%- if b_name != "" %}
+<meta property="og:site_name" content="{{ b_name | escape }}">
+{%- endif %}
+<meta property="og:title" content="{{ pg_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:locale" content="{{ og_loc }}">
+{%- if og_img != "" %}
+<meta property="og:image" content="{{ og_img | escape }}">
+<meta property="og:image:alt" content="{{ LB[16] }} {{ b_name | escape }}">
+{%- endif %}
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/themes/{{ theme }}.css">
+{%- comment -%} UX-9: structured data for search engines (schema.org Person). every "<" is written as a backslash-u003c escape so that no text can close the script tag. The email address is left out on purpose. {%- endcomment -%}
+{%- if b_name != "" %}
+{%- assign sa = "" -%}{%- assign sep = "" -%}
+{%- for p in b.profiles -%}{%- assign uo = p.url | strip -%}{%- assign u = uo | downcase -%}{%- assign s7 = u | slice: 0, 7 -%}{%- assign s8 = u | slice: 0, 8 -%}
+{%- if s8 == "https://" or s7 == "http://" -%}{%- assign uj = uo | jsonify -%}{%- assign sa = sa | append: sep | append: uj -%}{%- assign sep = "," -%}{%- endif -%}
+{%- endfor -%}
+{%- assign jl = "" -%}
+{%- if b_label != "" %}{% assign x = b_label | jsonify %}{% capture jl %}{{ jl }},"jobTitle":{{ x }}{% endcapture %}{% endif -%}
+{%- if b_aff != "" %}{% assign x = b_aff | jsonify %}{% capture jl %}{{ jl }},"affiliation":{"@type":"Organization","name":{{ x }} }{% endcapture %}{% endif -%}
+{%- if b_sum != "" %}{% assign x = b_sum | normalize_whitespace | jsonify %}{% capture jl %}{{ jl }},"description":{{ x }}{% endcapture %}{% endif -%}
+{%- if base != "" %}{% assign x = base | append: "/" | jsonify %}{% capture jl %}{{ jl }},"url":{{ x }}{% endcapture %}{% endif -%}
+{%- if og_img != "" %}{% assign x = og_img | jsonify %}{% capture jl %}{{ jl }},"image":{{ x }}{% endcapture %}{% endif -%}
+{%- if sa != "" %}{% capture jl %}{{ jl }},"sameAs":[{{ sa }}]{% endcapture %}{% endif -%}
+{%- if r.interests.size > 0 %}{% assign x = r.interests | jsonify %}{% capture jl %}{{ jl }},"knowsAbout":{{ x }}{% endcapture %}{% endif -%}
+{%- assign x = b_name | jsonify -%}
+{%- assign bs = '"' | jsonify | slice: 1, 1 -%}{%- assign lt = bs | append: "u003c" -%}
+{%- capture ld -%}{"@context":"https://schema.org","@type":"Person","name":{{ x }}{{ jl }} }{%- endcapture -%}
+<script type="application/ld+json">{{ ld | replace: "<", lt }}</script>
+{%- endif %}
 </head>
 <body class="t-{{ theme }}{% if linkstyle == "icons" %} links-icons{% endif %}"{% if pal != "" %} data-palette="{{ pal }}"{% endif %}>
+<a class="skip" href="#main">{{ LB[21] }}</a>
 {%- if linkstyle == "icons" %}
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
@@ -82,7 +131,7 @@
 <ul class="links">
 {%- if b_cv != "" %}<li>{% if linkstyle == "icons" %}<a class="cv ic" href="{{ b_cv | escape }}" aria-label="{{ LB[14] }}" title="{{ LB[14] }}"><svg aria-hidden="true" focusable="false"><use href="#i-cv"/></svg></a>{% else %}<a class="cv" href="{{ b_cv | escape }}">{{ LB[14] }}</a>{% endif %}</li>{% endif -%}
 {%- if b_email != "" and m.showEmail != false %}<li>{% if linkstyle == "icons" %}<a class="ic" href="mailto:{{ b_email | escape }}" aria-label="{{ LB[15] }}" title="{{ LB[15] }}"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>{% else %}<a href="mailto:{{ b_email | escape }}">{{ LB[15] }}</a>{% endif %}</li>{% endif -%}
-{%- for p in b.profiles %}{% assign u = p.url | strip | downcase %}{% assign pn = p.network | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}{% if linkstyle == "icons" %}{% assign pn_l = pn | downcase %}{% assign ik = "link" %}{% if pn_l contains "scholar" or u contains "scholar.google" %}{% assign ik = "scholar" %}{% elsif pn_l contains "ssrn" or u contains "ssrn.com" %}{% assign ik = "ssrn" %}{% elsif pn_l contains "orcid" or u contains "orcid.org" %}{% assign ik = "orcid" %}{% elsif pn_l contains "linkedin" or u contains "linkedin.com" %}{% assign ik = "linkedin" %}{% elsif pn_l contains "github" or u contains "github.com" %}{% assign ik = "github" %}{% elsif pn_l == "x" or pn_l contains "twitter" or u contains "twitter.com" or u contains "//x.com" or u contains "//www.x.com" %}{% assign ik = "x" %}{% elsif pn_l contains "researchgate" or u contains "researchgate.net" %}{% assign ik = "researchgate" %}{% elsif pn_l contains "bluesky" or u contains "bsky.app" %}{% assign ik = "bluesky" %}{% elsif pn_l contains "youtube" or u contains "youtube.com" or u contains "youtu.be" %}{% assign ik = "youtube" %}{% elsif pn_l contains "pinterest" or u contains "pinterest." %}{% assign ik = "pinterest" %}{% elsif pn_l contains "academia" or u contains "academia.edu" %}{% assign ik = "academia" %}{% elsif pn_l contains "repec" or pn_l contains "ideas" or pn_l contains "semantic" or pn_l contains "dblp" or pn_l contains "scopus" or pn_l contains "publons" %}{% assign ik = "book" %}{% elsif pn_l contains "website" or pn_l contains "homepage" or pn_l contains "personal" or pn_l contains "blog" or pn_l == "web" or pn_l == "" %}{% assign ik = "globe" %}{% endif %}<li><a class="ic" href="{{ p.url | strip | escape }}" aria-label="{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}" title="{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}"><svg aria-hidden="true" focusable="false"><use href="#i-{{ ik }}"/></svg></a></li>{% else %}<li><a href="{{ p.url | strip | escape }}">{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}</a></li>{% endif %}{% endunless %}{% endfor -%}
+{%- for p in b.profiles %}{% assign uo = p.url | strip %}{% assign u = uo | downcase %}{% assign s7 = u | slice: 0, 7 %}{% assign s8 = u | slice: 0, 8 %}{% assign pre = u | split: "/" | first | split: "?" | first | split: "#" | first %}{% assign ok = false %}{% if uo != "" %}{% if s8 == "https://" or s7 == "http://" or s7 == "mailto:" %}{% assign ok = true %}{% elsif pre contains ":" %}{% else %}{% assign ok = true %}{% endif %}{% endif %}{% assign pn = p.network | strip %}{% if ok %}{% if linkstyle == "icons" %}{% assign pn_l = pn | downcase %}{% assign ik = "link" %}{% if pn_l contains "scholar" or u contains "scholar.google" %}{% assign ik = "scholar" %}{% elsif pn_l contains "ssrn" or u contains "ssrn.com" %}{% assign ik = "ssrn" %}{% elsif pn_l contains "orcid" or u contains "orcid.org" %}{% assign ik = "orcid" %}{% elsif pn_l contains "linkedin" or u contains "linkedin.com" %}{% assign ik = "linkedin" %}{% elsif pn_l contains "github" or u contains "github.com" %}{% assign ik = "github" %}{% elsif pn_l == "x" or pn_l contains "twitter" or u contains "twitter.com" or u contains "//x.com" or u contains "//www.x.com" %}{% assign ik = "x" %}{% elsif pn_l contains "researchgate" or u contains "researchgate.net" %}{% assign ik = "researchgate" %}{% elsif pn_l contains "bluesky" or u contains "bsky.app" %}{% assign ik = "bluesky" %}{% elsif pn_l contains "youtube" or u contains "youtube.com" or u contains "youtu.be" %}{% assign ik = "youtube" %}{% elsif pn_l contains "pinterest" or u contains "pinterest." %}{% assign ik = "pinterest" %}{% elsif pn_l contains "academia" or u contains "academia.edu" %}{% assign ik = "academia" %}{% elsif pn_l contains "repec" or pn_l contains "ideas" or pn_l contains "semantic" or pn_l contains "dblp" or pn_l contains "scopus" or pn_l contains "publons" %}{% assign ik = "book" %}{% elsif pn_l contains "website" or pn_l contains "homepage" or pn_l contains "personal" or pn_l contains "blog" or pn_l == "web" or pn_l == "" %}{% assign ik = "globe" %}{% endif %}<li><a class="ic" href="{{ p.url | strip | escape }}" aria-label="{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}" title="{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}"><svg aria-hidden="true" focusable="false"><use href="#i-{{ ik }}"/></svg></a></li>{% else %}<li><a href="{{ p.url | strip | escape }}">{% if pn != "" %}{{ pn | escape }}{% else %}Website{% endif %}</a></li>{% endif %}{% endif %}{% endfor -%}
 </ul>
 </div>
 </header>
@@ -90,7 +139,7 @@
 <nav class="nav" aria-label="{{ LB[19] }}"><ul>{{ navitems }}</ul></nav>
 {%- endif %}
 </div>
-<main>
+<main id="main" tabindex="-1">
 {%- for id in ids -%}
 {%- case id -%}
 {%- when "research" %}
@@ -100,7 +149,7 @@
 <article class="feat"><p class="tagl">{% if f_lab != "" %}{{ f_lab | escape }}{% else %}{{ LB[8] }}{% endif %}</p><h3>{{ f_title | escape }}</h3>
 {%- if f.coauthors.size > 0 %}<p class="meta">{{ LB[9] }} {{ f.coauthors | join: ", " | escape }}</p>{% endif -%}
 {%- if f_abs != "" %}<details class="abs" open><summary>{{ LB[10] }}</summary><p>{{ f_abs | escape | newline_to_br }}</p></details>{% endif -%}
-{%- if f.links.size > 0 %}<p class="btns">{% for l in f.links %}{% assign u = l.url | strip | downcase %}{% assign ll = l.label | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}{{ LB[11] }}{% endif %}</a>{% endunless %}{% endfor %}</p>{% endif -%}
+{%- if f.links.size > 0 %}<p class="btns">{% for l in f.links %}{% assign uo = l.url | strip %}{% assign u = uo | downcase %}{% assign s7 = u | slice: 0, 7 %}{% assign s8 = u | slice: 0, 8 %}{% assign pre = u | split: "/" | first | split: "?" | first | split: "#" | first %}{% assign ok = false %}{% if uo != "" %}{% if s8 == "https://" or s7 == "http://" or s7 == "mailto:" %}{% assign ok = true %}{% elsif pre contains ":" %}{% else %}{% assign ok = true %}{% endif %}{% endif %}{% assign ll = l.label | strip %}{% if ok %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}{{ LB[11] }}{% endif %}</a>{% endif %}{% endfor %}</p>{% endif -%}
 </article>
 {%- endif -%}
 {%- if r.papers.size > 0 %}{% if f_title != "" %}<h3 class="sub">{{ LB[12] }}</h3>{% else %}<h3 class="sub">{{ LB[13] }}</h3>{% endif -%}
@@ -112,7 +161,7 @@
 {%- if pmeta != "" %}<p class="meta">{{ pmeta | escape }}</p>{% endif -%}
 {%- if p.coauthors.size > 0 %}<p class="meta">{{ LB[9] }} {{ p.coauthors | join: ", " | escape }}</p>{% endif -%}
 {%- if p_abs != "" %}<details class="abs"><summary>{{ LB[10] }}</summary><p>{{ p_abs | escape | newline_to_br }}</p></details>{% endif -%}
-{%- if p.links.size > 0 %}<p class="btns">{% for l in p.links %}{% assign u = l.url | strip | downcase %}{% assign ll = l.label | strip %}{% unless u == "" or u contains "javascript:" or u contains "data:" or u contains "vbscript:" %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}{{ LB[11] }}{% endif %}</a>{% endunless %}{% endfor %}</p>{% endif -%}
+{%- if p.links.size > 0 %}<p class="btns">{% for l in p.links %}{% assign uo = l.url | strip %}{% assign u = uo | downcase %}{% assign s7 = u | slice: 0, 7 %}{% assign s8 = u | slice: 0, 8 %}{% assign pre = u | split: "/" | first | split: "?" | first | split: "#" | first %}{% assign ok = false %}{% if uo != "" %}{% if s8 == "https://" or s7 == "http://" or s7 == "mailto:" %}{% assign ok = true %}{% elsif pre contains ":" %}{% else %}{% assign ok = true %}{% endif %}{% endif %}{% assign ll = l.label | strip %}{% if ok %}<a class="btn" href="{{ l.url | strip | escape }}">{% if ll != "" %}{{ ll | escape }}{% else %}{{ LB[11] }}{% endif %}</a>{% endif %}{% endfor %}</p>{% endif -%}
 </article>
 {%- endfor -%}{%- endif %}
 </section>
@@ -145,8 +194,9 @@
 {%- endcase -%}
 {%- endfor %}
 </main>
-<footer>{% if b_name != "" %}<span>© {{ site.time | date: "%Y" }} {{ b_name | escape }} · {{ LB[17] }} {{ MO[mi] }} {{ site.time | date: "%Y" }}</span>{% endif %}{% unless m.showBadge == false %}<span>{{ LB[18] }} <a href="https://cvtogit.com" target="_blank" rel="noopener">CVtoGit</a></span>{% endunless %}</footer>
+<footer>{% if b_name != "" %}<span>© {{ site.time | date: "%Y" }} {{ b_name | escape }} · {{ LB[17] }} {{ MO[mi] }} {{ site.time | date: "%Y" }}</span>{% endif %}{% unless m.showBadge == false %}<span class="badge">{{ LB[18] }} <a href="https://cvtogit.com/?utm_source=cvtogit-site&amp;utm_medium=badge&amp;utm_campaign=built-with&amp;utm_content={{ theme }}" target="_blank" rel="noopener">CVtoGit</a></span>{% endunless %}</footer>
 </div>
 <script>(function(){var d=document.querySelector(".bar-menu");if(!d)return;document.addEventListener("click",function(e){if(d.open&&(!d.contains(e.target)||e.target.closest(".bar-panel a")))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})()</script>
+<script>(function(){var o=[];window.addEventListener("beforeprint",function(){o=[].slice.call(document.querySelectorAll("details.abs")).map(function(d){var w=d.open;d.open=true;return[d,w]})});window.addEventListener("afterprint",function(){o.forEach(function(x){x[0].open=x[1]});o=[]})})()</script>
 </body>
 </html>
